@@ -1,4 +1,3 @@
-<!DOCTYPE html> <htm
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,330 +6,523 @@
   <title>RutWill Kitchen — Tema, Ghana</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://js.paystack.co/v1/inline.js"></script>
+  <style>
+    :root {
+      --rw-accent: #d97706;
+      --rw-accent-dark: #b45309;
+      --rw-radius: 1rem;
+    }
+    .rw-accent-bg { background-color: var(--rw-accent); }
+    .rw-accent-bg:hover { background-color: var(--rw-accent-dark); }
+    .rw-accent-text { color: var(--rw-accent-dark); }
+    .rw-card { border-radius: var(--rw-radius); }
+  </style>
 </head>
 <body class="bg-amber-50/40 text-stone-800 min-h-screen flex flex-col">
+
   <!-- Header -->
   <header class="bg-white shadow-sm sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div id="brandLogo" class="flex items-center gap-2 cursor-pointer select-none" title="RutWill Kitchen">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-amber-600 text-white font-bold">RW</span>
+      <div id="brandLogo" class="flex items-center gap-2 cursor-pointer select-none" title="Triple-click or Ctrl+Shift+A for Admin">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full rw-accent-bg text-white font-bold">RW</span>
         <div>
           <h1 class="text-lg font-bold leading-tight text-stone-900">RutWill Kitchen</h1>
-          <p class="text-xs text-stone-500">Tema, Ghana • Quality Home &amp; Bath</p>
+          <p class="text-xs text-stone-500">Tema, Ghana • Kitchen &amp; Bath</p>
         </div>
       </div>
+
       <nav class="flex items-center gap-2 text-sm font-medium">
-        <button onclick="switchView('home')" id="nav-home" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white">Home</button>
+        <button onclick="switchView('home')" id="nav-home" class="px-3 py-1.5 rounded-lg rw-accent-bg text-white">Home</button>
         <button onclick="switchView('kitchen')" id="nav-kitchen" class="px-3 py-1.5 rounded-lg hover:bg-amber-100 text-stone-700">Kitchen Shop</button>
         <button onclick="switchView('bath')" id="nav-bath" class="px-3 py-1.5 rounded-lg hover:bg-amber-100 text-stone-700">Bath</button>
       </nav>
+
       <div class="flex items-center gap-2">
         <select id="regionSelect" onchange="handleRegionSwitch(this.value)" class="text-xs sm:text-sm border border-stone-300 rounded-lg px-2 py-1.5 bg-white">
-          <option value="Greater Accra">Greater Accra (GH₵ 35 delivery)</option>
-          <option value="Central">Central Region (GH₵ 60 delivery)</option>
-          <option value="Western">Western Region (GH₵ 75 delivery)</option>
-          <option value="Eastern">Eastern Region (GH₵ 55 delivery)</option>
+          <option value="Greater Accra">Greater Accra (GH₵ 35)</option>
+          <option value="Central">Central (GH₵ 60)</option>
+          <option value="Western">Western (GH₵ 75)</option>
+          <option value="Eastern">Eastern (GH₵ 55)</option>
         </select>
-        <button onclick="toggleCart(true)" class="relative px-3 py-1.5 rounded-lg bg-stone-900 text-white text-sm font-medium hover:bg-stone-700">
+        <button onclick="toggleCart(true)" class="px-3 py-1.5 rounded-lg bg-stone-900 text-white text-sm font-medium hover:bg-stone-700">
           Cart (<span id="cartCount">0</span>)
         </button>
       </div>
     </div>
   </header>
+
   <!-- Main Content -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
-    <!-- Home View -->
     <section id="view-home" class="space-y-8">
-      <div class="rounded-2xl bg-gradient-to-r from-amber-700 to-orange-600 text-white p-8 md:p-12 shadow-md">
+      <div id="heroBanner" class="rw-card bg-gradient-to-r from-amber-700 to-orange-600 text-white p-8 md:p-12 shadow-md">
         <p class="uppercase tracking-wider text-xs font-semibold text-amber-100 mb-2">Serving Tema &amp; Surrounding Regions</p>
         <h2 class="text-3xl md:text-4xl font-extrabold mb-3">Upgrade Your Kitchen &amp; Bath Today</h2>
-        <p class="text-amber-50 max-w-xl mb-6">Hand-picked cookware, appliances, and bath essentials delivered fast across Greater Accra, Central, Western, and Eastern regions.</p>
+        <p class="text-amber-50 max-w-xl mb-6">Cookware, appliances, and bath essentials delivered across Greater Accra, Central, Western, and Eastern regions.</p>
         <div class="flex flex-wrap gap-3">
           <button onclick="switchView('kitchen')" class="px-5 py-2.5 rounded-xl bg-white text-amber-800 font-semibold hover:bg-amber-50">Shop Kitchen</button>
-          <button onclick="switchView('bath')" class="px-5 py-2.5 rounded-xl bg-amber-900/40 border border-white/40 text-white font-semibold hover:bg-amber-900/60">Shop Bath</button>
+          <button onclick="switchView('bath')" class="px-5 py-2.5 rounded-xl bg-black/25 border border-white/40 text-white font-semibold hover:bg-black/40">Shop Bath</button>
+          <button onclick="shareStoreWhatsApp()" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700">Share on WhatsApp</button>
         </div>
       </div>
+
       <div>
         <h3 class="text-xl font-bold mb-4">Featured Products</h3>
         <div id="featuredGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
-    <!-- Kitchen Shop View -->
+
     <section id="view-kitchen" class="hidden space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-2xl font-bold">Kitchen Shop</h2>
-        <p class="text-sm text-stone-500">Utensils, cookware &amp; appliances</p>
-      </div>
+      <h2 class="text-2xl font-bold">Kitchen Shop</h2>
       <div id="kitchenGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
-    <!-- Bath View -->
+
     <section id="view-bath" class="hidden space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-2xl font-bold">Bath Essentials</h2>
-        <p class="text-sm text-stone-500">Towels, organizers &amp; accessories</p>
-      </div>
+      <h2 class="text-2xl font-bold">Bath Essentials</h2>
       <div id="bathGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
   </main>
-  <!-- Footer -->
+
   <footer class="bg-white border-t border-stone-200 py-6 mt-12">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
       <p>&copy; <span id="yearSpan"></span> RutWill Kitchen • Tema, Ghana</p>
-      <p>Delivery: Greater Accra, Central, Western &amp; Eastern Regions</p>
+      <p>Delivery: Greater Accra, Central, Western &amp; Eastern</p>
     </div>
   </footer>
+
   <!-- Cart Drawer -->
   <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
     <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/40"></div>
     <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-xl flex flex-col">
       <div class="p-4 border-b flex items-center justify-between">
         <h3 class="font-bold text-lg">Your Cart</h3>
-        <button onclick="toggleCart(false)" class="text-stone-500 hover:text-stone-900 text-xl leading-none">&times;</button>
+        <button onclick="toggleCart(false)" class="text-stone-500 hover:text-stone-900 text-xl">&times;</button>
       </div>
       <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
       <div class="p-4 border-t bg-stone-50 space-y-3">
         <div class="flex justify-between text-sm"><span>Subtotal</span><span id="cartSubtotal">GH₵ 0.00</span></div>
         <div class="flex justify-between text-sm"><span>Delivery (<span id="deliveryRegionLabel">Greater Accra</span>)</span><span id="cartDelivery">GH₵ 35.00</span></div>
         <div class="flex justify-between font-bold text-base border-t pt-2"><span>Total</span><span id="cartTotal">GH₵ 35.00</span></div>
-        <input id="customerEmail" type="email" placeholder="Your email for receipt" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm" />
-        <input id="customerPhone" type="tel" placeholder="Phone number (e.g. 024 XXX XXXX)" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm" />
-        <button onclick="checkoutWithPaystack()" class="w-full py-2.5 rounded-xl bg-amber-600 text-white font-semibold hover:bg-amber-700">Pay with Paystack</button>
+        <input id="customerEmail" type="email" placeholder="Customer email for receipt" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm" />
+        <input id="customerPhone" type="tel" placeholder="Phone (e.g. 024 XXX XXXX)" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm" />
+        <button onclick="checkoutWithPaystack()" class="w-full py-2.5 rounded-xl rw-accent-bg text-white font-semibold">Pay with Paystack</button>
       </div>
     </div>
   </div>
-  <!-- Hidden Admin / Backstage Modal -->
-  <div id="backstageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-    <div onclick="closeBackstage()" class="absolute inset-0 bg-black/50"></div>
-    <div class="relative bg-white rounded-2xl shadow-xl w-full max-w-lg p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold">RutWill Kitchen — Admin Backstage</h3>
-        <button onclick="closeBackstage()" class="text-stone-500 hover:text-stone-900 text-xl leading-none">&times;</button>
+
+  <!-- Full Backstage Modal -->
+  <div id="backstageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3">
+    <div onclick="closeBackstage()" class="absolute inset-0 bg-black/55"></div>
+    <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[92vh] overflow-y-auto p-6 space-y-5">
+      <div class="flex items-center justify-between border-b pb-3">
+        <div>
+          <h3 class="text-xl font-bold">RutWill Kitchen — Backstage Studio</h3>
+          <p class="text-xs text-stone-500">Changes save in this browser; export JSON to back up or move between devices.</p>
+        </div>
+        <button onclick="closeBackstage()" class="text-stone-500 hover:text-stone-900 text-2xl leading-none">&times;</button>
       </div>
-      <div id="adminLockView" class="space-y-3">
-        <p class="text-sm text-stone-600">Enter your admin PIN to view orders saved in this browser.</p>
-        <input id="adminPinInput" type="password" placeholder="Enter PIN (default: 1234)" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm" />
-        <button onclick="unlockBackstage()" class="w-full py-2 rounded-lg bg-stone-900 text-white font-semibold text-sm">Unlock Dashboard</button>
-        <p id="adminError" class="text-xs text-red-600 hidden">Incorrect PIN. Try again.</p>
+
+      <!-- PIN Lock -->
+      <div id="adminLockView" class="space-y-3 max-w-sm mx-auto py-6">
+        <p class="text-sm text-stone-600">Enter your Admin PIN to open the studio.</p>
+        <input id="adminPinInput" type="password" placeholder="PIN (default: 1234)" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm" />
+        <button onclick="unlockBackstage()" class="w-full py-2.5 rounded-lg bg-stone-900 text-white font-semibold text-sm">Unlock Studio</button>
+        <p id="adminError" class="text-xs text-red-600 hidden">Incorrect PIN.</p>
       </div>
-      <div id="adminContentView" class="hidden space-y-4">
-        <div class="grid grid-cols-2 gap-3 text-center">
-          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
-            <p class="text-xs text-stone-500">Total Products</p>
-            <p id="statProducts" class="text-xl font-bold text-amber-800">0</p>
+
+      <!-- Studio Content -->
+      <div id="adminContentView" class="hidden space-y-6">
+        <!-- Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><p class="text-xs text-stone-500">Products</p><p id="statProducts" class="text-xl font-bold">0</p></div>
+          <div class="p-3 rounded-xl bg-sky-50 border border-sky-200"><p class="text-xs text-stone-500">Total Stock</p><p id="statStock" class="text-xl font-bold">0</p></div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><p class="text-xs text-stone-500">Orders</p><p id="statOrders" class="text-xl font-bold">0</p></div>
+          <div class="p-3 rounded-xl bg-purple-50 border border-purple-200"><p class="text-xs text-stone-500">Revenue</p><p id="statRevenue" class="text-xl font-bold">GH₵ 0</p></div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap gap-2 text-sm font-medium border-b pb-2">
+          <button onclick="switchAdminTab('inventory')" id="atab-inventory" class="px-3 py-1.5 rounded-lg bg-stone-900 text-white">Inventory &amp; Photos</button>
+          <button onclick="switchAdminTab('style')" id="atab-style" class="px-3 py-1.5 rounded-lg bg-stone-100">Style &amp; Theme</button>
+          <button onclick="switchAdminTab('orders')" id="atab-orders" class="px-3 py-1.5 rounded-lg bg-stone-100">Orders &amp; WhatsApp</button>
+          <button onclick="switchAdminTab('settings')" id="atab-settings" class="px-3 py-1.5 rounded-lg bg-stone-100">Paystack &amp; Backup</button>
+        </div>
+
+        <!-- Inventory Tab -->
+        <div id="apanel-inventory" class="space-y-4">
+          <form onsubmit="saveProduct(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-stone-50 border">
+            <input type="hidden" id="editProductId" />
+            <input id="pName" required placeholder="Product name" class="border rounded-lg px-3 py-2 text-sm" />
+            <select id="pSection" class="border rounded-lg px-3 py-2 text-sm">
+              <option value="kitchen">Kitchen Shop</option>
+              <option value="bath">Bath</option>
+            </select>
+            <input id="pCategory" required placeholder="Category (e.g. Cookware)" class="border rounded-lg px-3 py-2 text-sm" />
+            <input id="pPrice" type="number" step="0.01" required placeholder="Price (GH₵)" class="border rounded-lg px-3 py-2 text-sm" />
+            <input id="pDiscount" type="number" min="0" max="90" placeholder="Discount %" class="border rounded-lg px-3 py-2 text-sm" />
+            <input id="pStock" type="number" min="0" value="10" placeholder="Stock qty" class="border rounded-lg px-3 py-2 text-sm" />
+            <input id="pBadge" placeholder="Badge (e.g. Best Seller)" class="border rounded-lg px-3 py-2 text-sm" />
+            <div class="sm:col-span-2 flex flex-col sm:flex-row gap-2">
+              <input id="pImageUrl" placeholder="Image URL (optional if uploading file)" class="flex-1 border rounded-lg px-3 py-2 text-sm" />
+              <label class="px-3 py-2 rounded-lg bg-white border text-xs font-semibold cursor-pointer flex items-center justify-center hover:bg-stone-100">
+                Upload from Laptop
+                <input id="pImageFile" type="file" accept="image/*" onchange="handleFileUpload(event)" class="hidden" />
+              </label>
+            </div>
+            <input id="pDesc" required placeholder="Short description" class="sm:col-span-3 border rounded-lg px-3 py-2 text-sm" />
+            <div class="sm:col-span-3 flex gap-2">
+              <button type="submit" class="px-4 py-2 rounded-lg rw-accent-bg text-white text-sm font-semibold">Save Product</button>
+              <button type="button" onclick="resetProductForm()" class="px-3 py-2 rounded-lg border text-sm">Clear Form</button>
+            </div>
+          </form>
+          <div id="adminProductList" class="space-y-2"></div>
+        </div>
+
+        <!-- Style Tab -->
+        <div id="apanel-style" class="hidden space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <label class="block text-sm">
+              Accent Color
+              <input id="styleAccent" type="color" value="#d97706" class="mt-1 h-10 w-full rounded border cursor-pointer" />
+            </label>
+            <label class="block text-sm">
+              Card Corners
+              <select id="styleRadius" class="mt-1 w-full border rounded-lg px-3 py-2 text-sm">
+                <option value="0.5rem">Sharp (8px)</option>
+                <option value="1rem" selected>Rounded (16px)</option>
+                <option value="1.5rem">Soft (24px)</option>
+              </select>
+            </label>
+            <label class="block text-sm">
+              Hero Banner Style
+              <select id="styleHero" class="mt-1 w-full border rounded-lg px-3 py-2 text-sm">
+                <option value="from-amber-700 to-orange-600">Warm Amber</option>
+                <option value="from-emerald-800 to-teal-600">Emerald Kitchen</option>
+                <option value="from-stone-900 to-stone-700">Minimal Charcoal</option>
+              </select>
+            </label>
           </div>
-          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
-            <p class="text-xs text-stone-500">Saved Orders</p>
-            <p id="statOrders" class="text-xl font-bold text-emerald-800">0</p>
+          <button onclick="applyStyleSettings()" class="px-4 py-2 rounded-lg bg-stone-900 text-white text-sm font-semibold">Apply Storefront Style</button>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="apanel-orders" class="hidden space-y-3">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="shareStoreWhatsApp()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold">Share Store Link on WhatsApp</button>
+            <button onclick="recordDemoOrder()" class="px-3 py-1.5 rounded-lg border text-xs font-semibold">Add Test Order</button>
+            <button onclick="clearOrders()" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200 text-xs font-semibold">Clear Orders</button>
+          </div>
+          <div id="adminOrderList" class="border rounded-xl p-3 text-xs space-y-2 max-h-64 overflow-y-auto"></div>
+        </div>
+
+        <!-- Settings & Backup Tab -->
+        <div id="apanel-settings" class="hidden space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="block text-sm">
+              Paystack Public Key (`pk_test_...` or `pk_live_...`)
+              <input id="cfgPaystackKey" class="mt-1 w-full border rounded-lg px-3 py-2 text-sm" placeholder="pk_live_..." />
+            </label>
+            <label class="block text-sm">
+              New Admin PIN
+              <input id="cfgAdminPin" class="mt-1 w-full border rounded-lg px-3 py-2 text-sm" placeholder="1234" />
+            </label>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="saveConfigSettings()" class="px-4 py-2 rounded-lg rw-accent-bg text-white text-sm font-semibold">Save Keys &amp; PIN</button>
+            <button onclick="exportCatalogJson()" class="px-3 py-2 rounded-lg border text-sm">Export Backup (JSON)</button>
+            <label class="px-3 py-2 rounded-lg border text-sm cursor-pointer">
+              Import Backup (JSON)
+              <input type="file" accept="application/json" onchange="importCatalogJson(event)" class="hidden" />
+            </label>
           </div>
         </div>
-        <div class="max-h-48 overflow-y-auto border rounded-lg p-3 text-xs space-y-2" id="adminOrderList"></div>
-        <button onclick="clearOrders()" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200 text-xs font-medium">Clear Saved Orders</button>
       </div>
     </div>
   </div>
+
   <script>
-    const PAYSTACK_PUBLIC_KEY = 'pk_test_YOUR_PUBLIC_KEY_HERE';
-    const ADMIN_PIN = '1234';
-    const DELIVERY_FEES = {
-      'Greater Accra': 35,
-      'Central': 60,
-      'Western': 75,
-      'Eastern': 55
-    };
-    const PRODUCTS = [
-      { id: 'kw-1', section: 'kitchen', name: 'Silicone Utensil Set (12-Piece)', category: 'Utensils', price: 185.00, badge: 'Best Seller', image: 'https://images.unsplash.com/photo-159079405622679ef3a8147e1?auto=format&fit=crop&w=600&q=80', desc: 'Non-scratch food-grade silicone ladles, spatulas, and spoons with wooden handles and holder.' },
-      { id: 'kw-2', section: 'kitchen', name: '6.5L Digital Touch Air Fryer', category: 'Appliances', price: 980.00, badge: 'Popular', image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80', desc: 'Oil-free digital cooker with preset modes for crispy meals and easy cleanup.' },
-      { id: 'kw-3', section: 'kitchen', name: 'Non-Stick Cookware Set', category: 'Cookware', price: 650.00, badge: 'New', image: 'https://images.unsplash.com/photo-1584990347449-a8f131f167f6?auto=format&fit=crop&w=600&q=80', desc: 'Durable pots and pans with even heat distribution and tempered glass lids.' },
-      { id: 'bt-1', section: 'bath', name: 'Luxury Cotton Bath Towel Set', category: 'Towels', price: 220.00, badge: 'Soft', image: 'https://images.unsplash.com/photo-1583845112203-29329902332e?auto=format&fit=crop&w=600&q=80', desc: 'Highly absorbent 100% cotton bath towels designed for everyday comfort.' },
-      { id: 'bt-2', section: 'bath', name: 'Countertop Soap Dispenser Set', category: 'Accessories', price: 145.00, badge: 'Trending', image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80', desc: 'Modern ceramic soap dispenser, tumbler, and tray to tidy up your bathroom.' }
+    const DEFAULT_PRODUCTS = [
+      { id: 'kw-1', section: 'kitchen', name: 'Silicone Utensil Set (12-Piece)', category: 'Utensils', price: 185, discount: 10, stock: 18, badge: 'Best Seller', image: 'https://images.unsplash.com/photo-159079405622679ef3a8147e1?auto=format&fit=crop&w=600&q=80', desc: 'Non-scratch silicone ladles, spatulas, and spoons with holder.' },
+      { id: 'kw-2', section: 'kitchen', name: '6.5L Digital Touch Air Fryer', category: 'Appliances', price: 980, discount: 0, stock: 7, badge: 'Popular', image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80', desc: 'Oil-free digital cooker with preset modes for easy cleanup.' },
+      { id: 'bt-1', section: 'bath', name: 'Luxury Cotton Bath Towel Set', category: 'Towels', price: 220, discount: 5, stock: 24, badge: 'Soft', image: 'https://images.unsplash.com/photo-1583845112203-29329902332e?auto=format&fit=crop&w=600&q=80', desc: 'Absorbent 100% cotton bath towels for everyday comfort.' }
     ];
+    const DELIVERY_FEES = { 'Greater Accra': 35, 'Central': 60, 'Western': 75, 'Eastern': 55 };
+
+    let products = JSON.parse(localStorage.getItem('rw_products') || 'null') || DEFAULT_PRODUCTS;
+    let orders = JSON.parse(localStorage.getItem('rw_orders') || '[]');
+    let cart = JSON.parse(localStorage.getItem('rw_cart') || '[]');
+    let config = JSON.parse(localStorage.getItem('rw_config') || '{"paystackKey":"pk_test_YOUR_PUBLIC_KEY_HERE","pin":"1234","accent":"#d97706","radius":"1rem","hero":"from-amber-700 to-orange-600"}');
     let currentRegion = 'Greater Accra';
-    let cart = JSON.parse(localStorage.getItem('rutwill_cart') || '[]');
-    let orders = JSON.parse(localStorage.getItem('rutwill_orders') || '[]');
+    let uploadedImageData = '';
+
+    function saveAll() {
+      localStorage.setItem('rw_products', JSON.stringify(products));
+      localStorage.setItem('rw_orders', JSON.stringify(orders));
+      localStorage.setItem('rw_cart', JSON.stringify(cart));
+      localStorage.setItem('rw_config', JSON.stringify(config));
+    }
+
+    function effectivePrice(p) {
+      const disc = Number(p.discount || 0);
+      return Number(p.price) * (1 - disc / 100);
+    }
+
+    function applyStyleFromConfig() {
+      document.documentElement.style.setProperty('--rw-accent', config.accent || '#d97706');
+      document.documentElement.style.setProperty('--rw-radius', config.radius || '1rem');
+      const hero = document.getElementById('heroBanner');
+      hero.className = `rw-card bg-gradient-to-r ${config.hero || 'from-amber-700 to-orange-600'} text-white p-8 md:p-12 shadow-md`;
+    }
+
     function renderCard(p) {
+      const finalPrice = effectivePrice(p);
       return `
-        <div class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden flex flex-col">
+        <div class="bg-white rw-card shadow-sm border border-stone-200 overflow-hidden flex flex-col">
           <div class="relative h-48 bg-stone-100">
             <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" />
-            <span class="absolute top-2 left-2 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-600 text-white">${p.badge}</span>
+            ${p.badge ? `<span class="absolute top-2 left-2 text-xs font-semibold px-2.5 py-1 rounded-full rw-accent-bg text-white">${p.badge}</span>` : ''}
+            ${p.discount ? `<span class="absolute top-2 right-2 text-xs font-bold px-2 py-1 rounded-full bg-emerald-700 text-white">-${p.discount}%</span>` : ''}
           </div>
           <div class="p-4 flex-1 flex flex-col">
-            <p class="text-xs text-stone-500 uppercase tracking-wide">${p.category}</p>
+            <p class="text-xs text-stone-500 uppercase">${p.category} • Stock: ${p.stock ?? 0}</p>
             <h4 class="font-bold text-stone-900 mt-1">${p.name}</h4>
             <p class="text-sm text-stone-600 mt-1 flex-1">${p.desc}</p>
-            <div class="mt-4 flex items-center justify-between">
-              <span class="font-extrabold text-amber-700 text-lg">GH₵ ${p.price.toFixed(2)}</span>
-              <button onclick="addToCart('${p.id}')" class="px-3 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-semibold hover:bg-amber-600 transition">Add to Cart</button>
+            <div class="mt-4 flex items-center justify-between gap-2">
+              <div>
+                <span class="font-extrabold rw-accent-text text-lg">GH₵ ${finalPrice.toFixed(2)}</span>
+                ${p.discount ? `<span class="text-xs line-through text-stone-400 ml-1">GH₵ ${Number(p.price).toFixed(2)}</span>` : ''}
+              </div>
+              <div class="flex gap-1.5">
+                <button onclick="shareProductWhatsApp('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold">WA</button>
+                <button onclick="addToCart('${p.id}')" class="px-3 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-semibold hover:bg-stone-700">Add</button>
+              </div>
             </div>
           </div>
         </div>
       `;
     }
+
     function renderCatalog() {
-      document.getElementById('featuredGrid').innerHTML = PRODUCTS.slice(0, 3).map(renderCard).join('');
-      document.getElementById('kitchenGrid').innerHTML = PRODUCTS.filter(p => p.section === 'kitchen').map(renderCard).join('');
-      document.getElementById('bathGrid').innerHTML = PRODUCTS.filter(p => p.section === 'bath').map(renderCard).join('');
+      document.getElementById('featuredGrid').innerHTML = products.slice(0, 3).map(renderCard).join('');
+      document.getElementById('kitchenGrid').innerHTML = products.filter(p => p.section === 'kitchen').map(renderCard).join('');
+      document.getElementById('bathGrid').innerHTML = products.filter(p => p.section === 'bath').map(renderCard).join('');
     }
+
     function switchView(view) {
       ['home', 'kitchen', 'bath'].forEach(v => {
         document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
         const btn = document.getElementById('nav-' + v);
-        if (v === view) {
-          btn.className = 'px-3 py-1.5 rounded-lg bg-amber-600 text-white';
-        } else {
-          btn.className = 'px-3 py-1.5 rounded-lg hover:bg-amber-100 text-stone-700';
-        }
+        btn.className = v === view ? 'px-3 py-1.5 rounded-lg rw-accent-bg text-white' : 'px-3 py-1.5 rounded-lg hover:bg-amber-100 text-stone-700';
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    function handleRegionSwitch(region) {
-      currentRegion = region;
-      updateCartUI();
+
+    function handleRegionSwitch(r) { currentRegion = r; updateCartUI(); }
+
+    function addToCart(id) {
+      const item = cart.find(x => x.id === id);
+      if (item) item.qty += 1; else cart.push({ id, qty: 1 });
+      saveAll(); updateCartUI(); toggleCart(true);
     }
-    function addToCart(productId) {
-      const existing = cart.find(item => item.id === productId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ id: productId, qty: 1 });
-      }
-      localStorage.setItem('rutwill_cart', JSON.stringify(cart));
-      updateCartUI();
-      toggleCart(true);
+
+    function removeFromCart(id) {
+      cart = cart.filter(x => x.id !== id);
+      saveAll(); updateCartUI();
     }
-    function removeFromCart(productId) {
-      cart = cart.filter(item => item.id !== productId);
-      localStorage.setItem('rutwill_cart', JSON.stringify(cart));
-      updateCartUI();
-    }
+
     function updateCartUI() {
-      const count = cart.reduce((sum, i) => sum + i.qty, 0);
-      document.getElementById('cartCount').textContent = count;
-      const itemsEl = document.getElementById('cartItems');
-      if (cart.length === 0) {
-        itemsEl.innerHTML = '<p class="text-sm text-stone-500 text-center py-8">Your cart is empty.</p>';
-      } else {
-        itemsEl.innerHTML = cart.map(item => {
-          const p = PRODUCTS.find(x => x.id === item.id);
-          if (!p) return '';
-          return `
-            <div class="flex items-center justify-between gap-2 border-b pb-2 text-sm">
-              <div>
-                <p class="font-semibold">${p.name}</p>
-                <p class="text-xs text-stone-500">Qty: ${item.qty} &times; GH₵ ${p.price.toFixed(2)}</p>
-              </div>
-              <button onclick="removeFromCart('${p.id}')" class="text-xs text-red-600 hover:underline">Remove</button>
-            </div>
-          `;
-        }).join('');
-      }
-      const subtotal = cart.reduce((sum, i) => {
-        const p = PRODUCTS.find(x => x.id === i.id);
-        return sum + (p ? p.price * i.qty : 0);
-      }, 0);
+      document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+      const el = document.getElementById('cartItems');
+      el.innerHTML = cart.length === 0 ? '<p class="text-sm text-stone-500 text-center py-8">Cart is empty.</p>' : cart.map(i => {
+        const p = products.find(x => x.id === i.id);
+        if (!p) return '';
+        return `<div class="flex justify-between border-b pb-2 text-sm"><div><p class="font-semibold">${p.name}</p><p class="text-xs text-stone-500">Qty ${i.qty} × GH₵ ${effectivePrice(p).toFixed(2)}</p></div><button onclick="removeFromCart('${p.id}')" class="text-xs text-red-600">Remove</button></div>`;
+      }).join('');
+      const subtotal = cart.reduce((s, i) => { const p = products.find(x => x.id === i.id); return s + (p ? effectivePrice(p) * i.qty : 0); }, 0);
       const delivery = DELIVERY_FEES[currentRegion] || 35;
-      const total = subtotal + delivery;
       document.getElementById('cartSubtotal').textContent = 'GH₵ ' + subtotal.toFixed(2);
       document.getElementById('deliveryRegionLabel').textContent = currentRegion;
       document.getElementById('cartDelivery').textContent = 'GH₵ ' + delivery.toFixed(2);
-      document.getElementById('cartTotal').textContent = 'GH₵ ' + total.toFixed(2);
+      document.getElementById('cartTotal').textContent = 'GH₵ ' + (subtotal + delivery).toFixed(2);
     }
-    function toggleCart(open) {
-      document.getElementById('cartDrawer').classList.toggle('hidden', !open);
+
+    function toggleCart(open) { document.getElementById('cartDrawer').classList.toggle('hidden', !open); }
+
+    function shareStoreWhatsApp() {
+      const text = encodeURIComponent(`Check out RutWill Kitchen (Tema, Ghana): ${location.href}`);
+      window.open(`https://wa.me/?text=${text}`, '_blank');
     }
+
+    function shareProductWhatsApp(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const text = encodeURIComponent(`${p.name} — GH₵ ${effectivePrice(p).toFixed(2)} at RutWill Kitchen: ${location.href}`);
+      window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+
     function checkoutWithPaystack() {
-      if (cart.length === 0) {
-        alert('Add at least one item to your cart first.');
-        return;
-      }
+      if (!cart.length) return alert('Your cart is empty.');
       const email = document.getElementById('customerEmail').value.trim();
       const phone = document.getElementById('customerPhone').value.trim();
-      if (!email) {
-        alert('Please enter your email address.');
-        return;
-      }
-      const subtotal = cart.reduce((sum, i) => {
-        const p = PRODUCTS.find(x => x.id === i.id);
-        return sum + (p ? p.price * i.qty : 0);
-      }, 0);
-      const delivery = DELIVERY_FEES[currentRegion] || 35;
-      const total = subtotal + delivery;
-      if (PAYSTACK_PUBLIC_KEY.includes('YOUR_PUBLIC_KEY')) {
-        orders.push({ date: new Date().toLocaleString(), email, phone, region: currentRegion, total });
-        localStorage.setItem('rutwill_orders', JSON.stringify(orders));
+      if (!email) return alert('Enter an email address.');
+      const subtotal = cart.reduce((s, i) => { const p = products.find(x => x.id === i.id); return s + (p ? effectivePrice(p) * i.qty : 0); }, 0);
+      const total = subtotal + (DELIVERY_FEES[currentRegion] || 35);
+
+      const finishOrder = (ref) => {
+        orders.unshift({ date: new Date().toLocaleString(), email, phone, region: currentRegion, total, ref: ref || 'DEMO' });
+        cart.forEach(i => { const p = products.find(x => x.id === i.id); if (p && typeof p.stock === 'number') p.stock = Math.max(0, p.stock - i.qty); });
         cart = [];
-        localStorage.setItem('rutwill_cart', JSON.stringify(cart));
-        updateCartUI();
-        toggleCart(false);
-        alert('Demo order saved! Add your live Paystack public key in index.html to accept real payments.');
-        return;
+        saveAll(); renderCatalog(); updateCartUI(); toggleCart(false);
+        alert('Order recorded! Ref: ' + (ref || 'DEMO'));
+      };
+
+      if (!config.paystackKey || config.paystackKey.includes('YOUR_PUBLIC_KEY')) {
+        return finishOrder('DEMO-' + Date.now().toString().slice(-5));
       }
       const handler = PaystackPop.setup({
-        key: PAYSTACK_PUBLIC_KEY,
-        email: email,
-        amount: Math.round(total * 100),
-        currency: 'GHS',
-        callback: function(response) {
-          orders.push({ date: new Date().toLocaleString(), email, phone, region: currentRegion, total, ref: response.reference });
-          localStorage.setItem('rutwill_orders', JSON.stringify(orders));
-          cart = [];
-          localStorage.setItem('rutwill_cart', JSON.stringify(cart));
-          updateCartUI();
-          toggleCart(false);
-          alert('Payment complete! Ref: ' + response.reference);
-        }
+        key: config.paystackKey, email, amount: Math.round(total * 100), currency: 'GHS',
+        callback: (res) => finishOrder(res.reference)
       });
       handler.openIframe();
     }
+
     function openBackstage() {
-      document.getElementById('backstageModal').classList.remove('hidden');
-      document.getElementById('backstageModal').classList.add('flex');
+      const m = document.getElementById('backstageModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
       document.getElementById('adminError').classList.add('hidden');
     }
     function closeBackstage() {
-      document.getElementById('backstageModal').classList.add('hidden');
-      document.getElementById('backstageModal').classList.remove('flex');
+      const m = document.getElementById('backstageModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
     }
     function unlockBackstage() {
-      const pin = document.getElementById('adminPinInput').value;
-      if (pin === ADMIN_PIN) {
+      if (document.getElementById('adminPinInput').value === (config.pin || '1234')) {
         document.getElementById('adminLockView').classList.add('hidden');
         document.getElementById('adminContentView').classList.remove('hidden');
-        document.getElementById('statProducts').textContent = PRODUCTS.length;
-        document.getElementById('statOrders').textContent = orders.length;
-        const list = document.getElementById('adminOrderList');
-        list.innerHTML = orders.length === 0
-          ? '<p class="text-stone-500">No orders yet.</p>'
-          : orders.map(o => `<div class="border-b pb-1"><strong>${o.region}</strong> — GH₵ ${Number(o.total).toFixed(2)}<br>${o.email} ${o.phone ? '(' + o.phone + ')' : ''} • ${o.date}</div>`).join('');
+        document.getElementById('cfgPaystackKey').value = config.paystackKey || '';
+        document.getElementById('cfgAdminPin').value = config.pin || '1234';
+        document.getElementById('styleAccent').value = config.accent || '#d97706';
+        document.getElementById('styleRadius').value = config.radius || '1rem';
+        document.getElementById('styleHero').value = config.hero || 'from-amber-700 to-orange-600';
+        refreshStudio();
       } else {
         document.getElementById('adminError').classList.remove('hidden');
       }
     }
-    function clearOrders() {
-      orders = [];
-      localStorage.setItem('rutwill_orders', JSON.stringify(orders));
-      unlockBackstage();
+    function switchAdminTab(tab) {
+      ['inventory', 'style', 'orders', 'settings'].forEach(t => {
+        document.getElementById('apanel-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('atab-' + t).className = t === tab ? 'px-3 py-1.5 rounded-lg bg-stone-900 text-white' : 'px-3 py-1.5 rounded-lg bg-stone-100';
+      });
     }
-    // Secret Admin Triggers: Ctrl+Shift+A or Triple-click logo
-    document.addEventListener('keydown', e => {
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
-        openBackstage();
-      }
-    });
-    let logoClicks = 0;
-    let logoTimer = null;
+    function handleFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { uploadedImageData = reader.result; document.getElementById('pImageUrl').value = '[Uploaded from laptop]'; };
+      reader.readAsDataURL(file);
+    }
+    function saveProduct(e) {
+      e.preventDefault();
+      const id = document.getElementById('editProductId').value || ('p-' + Date.now());
+      const existing = products.find(x => x.id === id);
+      const urlVal = document.getElementById('pImageUrl').value.trim();
+      const img = uploadedImageData || (urlVal && !urlVal.startsWith('[Uploaded') ? urlVal : existing?.image) || DEFAULT_PRODUCTS[0].image;
+      const item = {
+        id,
+        section: document.getElementById('pSection').value,
+        name: document.getElementById('pName').value.trim(),
+        category: document.getElementById('pCategory').value.trim(),
+        price: Number(document.getElementById('pPrice').value),
+        discount: Number(document.getElementById('pDiscount').value || 0),
+        stock: Number(document.getElementById('pStock').value || 0),
+        badge: document.getElementById('pBadge').value.trim(),
+        image: img,
+        desc: document.getElementById('pDesc').value.trim()
+      };
+      if (existing) products = products.map(x => x.id === id ? item : x); else products.unshift(item);
+      saveAll(); resetProductForm(); renderCatalog(); refreshStudio();
+    }
+    function editProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      uploadedImageData = '';
+      document.getElementById('editProductId').value = p.id;
+      document.getElementById('pName').value = p.name;
+      document.getElementById('pSection').value = p.section;
+      document.getElementById('pCategory').value = p.category;
+      document.getElementById('pPrice').value = p.price;
+      document.getElementById('pDiscount').value = p.discount || 0;
+      document.getElementById('pStock').value = p.stock ?? 0;
+      document.getElementById('pBadge').value = p.badge || '';
+      document.getElementById('pImageUrl').value = p.image.startsWith('data:') ? '[Uploaded from laptop]' : p.image;
+      document.getElementById('pDesc').value = p.desc;
+    }
+    function deleteProduct(id) {
+      products = products.filter(x => x.id !== id);
+      saveAll(); renderCatalog(); refreshStudio();
+    }
+    function resetProductForm() {
+      uploadedImageData = '';
+      ['editProductId','pName','pCategory','pPrice','pDiscount','pBadge','pImageUrl','pDesc'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('pStock').value = 10;
+    }
+    function applyStyleSettings() {
+      config.accent = document.getElementById('styleAccent').value;
+      config.radius = document.getElementById('styleRadius').value;
+      config.hero = document.getElementById('styleHero').value;
+      saveAll(); applyStyleFromConfig(); renderCatalog();
+    }
+    function recordDemoOrder() {
+      orders.unshift({ date: new Date().toLocaleString(), email: 'test@rutwill.gh', phone: '0240000000', region: 'Greater Accra', total: 220, ref: 'TEST-101' });
+      saveAll(); refreshStudio();
+    }
+    function clearOrders() { orders = []; saveAll(); refreshStudio(); }
+    function saveConfigSettings() {
+      config.paystackKey = document.getElementById('cfgPaystackKey').value.trim() || config.paystackKey;
+      config.pin = document.getElementById('cfgAdminPin').value.trim() || config.pin;
+      saveAll(); alert('Saved!');
+    }
+    function exportCatalogJson() {
+      const blob = new Blob([JSON.stringify({ products, orders, config }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'rutwill-backup.json'; a.click();
+    }
+    function importCatalogJson(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const d = JSON.parse(r.result);
+        if (d.products) products = d.products;
+        if (d.orders) orders = d.orders;
+        if (d.config) config = { ...config, ...d.config };
+        saveAll(); applyStyleFromConfig(); renderCatalog(); refreshStudio();
+      };
+      r.readAsText(file);
+    }
+    function refreshStudio() {
+      document.getElementById('statProducts').textContent = products.length;
+      document.getElementById('statStock').textContent = products.reduce((s, p) => s + Number(p.stock || 0), 0);
+      document.getElementById('statOrders').textContent = orders.length;
+      document.getElementById('statRevenue').textContent = 'GH₵ ' + orders.reduce((s, o) => s + Number(o.total || 0), 0).toFixed(0);
+      document.getElementById('adminProductList').innerHTML = products.map(p => `
+        <div class="flex items-center justify-between border rounded-lg p-2.5 text-sm">
+          <div><strong>${p.name}</strong> <span class="text-xs text-stone-500">(${p.section} • GH₵ ${effectivePrice(p).toFixed(2)} • Stock ${p.stock ?? 0})</span></div>
+          <div class="flex gap-2">
+            <button onclick="editProduct('${p.id}')" class="px-2 py-1 rounded border text-xs">Edit</button>
+            <button onclick="deleteProduct('${p.id}')" class="px-2 py-1 rounded bg-red-50 text-red-700 text-xs">Delete</button>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('adminOrderList').innerHTML = orders.length ? orders.map(o => `<div class="border-b pb-1"><strong>${o.region}</strong> — GH₵ ${Number(o.total).toFixed(2)} (${o.ref}) • ${o.email} • ${o.date}</div>`).join('') : '<p class="text-stone-500">No orders yet.</p>';
+    }
+
+    document.addEventListener('keydown', e => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') openBackstage(); });
+    let clicks = 0, timer = null;
     document.getElementById('brandLogo').addEventListener('click', () => {
-      logoClicks++;
-      clearTimeout(logoTimer);
-      logoTimer = setTimeout(() => { logoClicks = 0; }, 700);
-      if (logoClicks >= 3) {
-        logoClicks = 0;
-        openBackstage();
-      }
+      clicks++; clearTimeout(timer); timer = setTimeout(() => clicks = 0, 700);
+      if (clicks >= 3) { clicks = 0; openBackstage(); }
     });
     document.getElementById('yearSpan').textContent = new Date().getFullYear();
-    renderCatalog();
-    updateCartUI();
+    applyStyleFromConfig(); renderCatalog(); updateCartUI();
   </script>
 </body>
 </html>
+
