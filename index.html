@@ -3,233 +3,326 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RutWill Kitchen — Tema, Ghana</title>
+  <title>RutWill Kitchen — Curated Home &amp; Bath in Tema</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://js.paystack.co/v1/inline.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --rw-accent: #d97706;
-      --rw-accent-dark: #b45309;
-      --rw-radius: 1rem;
+      --rw-accent: #b45309;
+      --rw-accent-hover: #92400e;
+      --rw-radius: 1.25rem;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #faf8f5;
+      color: #1c1917;
+    }
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
     }
     .rw-accent-bg { background-color: var(--rw-accent); }
-    .rw-accent-bg:hover { background-color: var(--rw-accent-dark); }
-    .rw-accent-text { color: var(--rw-accent-dark); }
+    .rw-accent-bg:hover { background-color: var(--rw-accent-hover); }
+    .rw-accent-text { color: var(--rw-accent); }
     .rw-card { border-radius: var(--rw-radius); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide-up { animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-pop { animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
   </style>
 </head>
-<body class="bg-amber-50/40 text-stone-800 min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-amber-950">
 
-  <!-- Header -->
-  <header class="bg-white shadow-sm sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div id="brandLogo" class="flex items-center gap-2 cursor-pointer select-none" title="Triple-click or Ctrl+Shift+A for Admin">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full rw-accent-bg text-white font-bold">RW</span>
+  <!-- Announcement Bar -->
+  <div class="bg-stone-900 text-stone-200 text-xs py-2 px-4 text-center font-medium tracking-wide">
+    Same-day dispatch in Tema &amp; Accra &bull; Pay securely with MoMo or Card via Paystack
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-stone-200/70">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div id="brandLogo" class="flex items-center gap-2.5 cursor-pointer select-none group" title="RutWill Kitchen">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl rw-accent-bg text-white font-bold text-sm shadow-sm transition-transform group-hover:scale-105">RW</span>
         <div>
-          <h1 class="text-lg font-bold leading-tight text-stone-900">RutWill Kitchen</h1>
-          <p class="text-xs text-stone-500">Tema, Ghana • Kitchen &amp; Bath</p>
+          <h1 class="font-serif-display text-lg font-bold leading-none text-stone-900">RutWill Kitchen</h1>
+          <p class="text-[11px] text-stone-500 mt-0.5 tracking-wide">Tema, Ghana</p>
         </div>
       </div>
 
-      <nav class="flex items-center gap-2 text-sm font-medium">
-        <button onclick="switchView('home')" id="nav-home" class="px-3 py-1.5 rounded-lg rw-accent-bg text-white">Home</button>
-        <button onclick="switchView('kitchen')" id="nav-kitchen" class="px-3 py-1.5 rounded-lg hover:bg-amber-100 text-stone-700">Kitchen Shop</button>
-        <button onclick="switchView('bath')" id="nav-bath" class="px-3 py-1.5 rounded-lg hover:bg-amber-100 text-stone-700">Bath</button>
+      <nav class="hidden md:flex items-center gap-1 bg-stone-100/90 p-1 rounded-full text-sm font-medium">
+        <button onclick="switchView('home')" id="nav-home" class="px-4 py-1.5 rounded-full bg-white text-stone-900 shadow-sm transition">Home</button>
+        <button onclick="switchView('kitchen')" id="nav-kitchen" class="px-4 py-1.5 rounded-full text-stone-600 hover:text-stone-900 transition">Kitchen</button>
+        <button onclick="switchView('bath')" id="nav-bath" class="px-4 py-1.5 rounded-full text-stone-600 hover:text-stone-900 transition">Bath</button>
+        <button onclick="switchView('saved')" id="nav-saved" class="px-4 py-1.5 rounded-full text-stone-600 hover:text-stone-900 transition">Saved (<span id="savedCountDesktop">0</span>)</button>
       </nav>
 
       <div class="flex items-center gap-2">
-        <select id="regionSelect" onchange="handleRegionSwitch(this.value)" class="text-xs sm:text-sm border border-stone-300 rounded-lg px-2 py-1.5 bg-white">
-          <option value="Greater Accra">Greater Accra (GH₵ 35)</option>
-          <option value="Central">Central (GH₵ 60)</option>
-          <option value="Western">Western (GH₵ 75)</option>
-          <option value="Eastern">Eastern (GH₵ 55)</option>
-        </select>
-        <button onclick="toggleCart(true)" class="px-3 py-1.5 rounded-lg bg-stone-900 text-white text-sm font-medium hover:bg-stone-700">
-          Cart (<span id="cartCount">0</span>)
+        <button onclick="toggleSearchBar()" aria-label="Search" class="h-9 w-9 rounded-full border border-stone-200 bg-white flex items-center justify-center text-stone-600 hover:text-stone-900 hover:border-stone-400 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
         </button>
+        <select id="regionSelect" onchange="handleRegionSwitch(this.value)" class="hidden sm:block text-xs font-medium border border-stone-200 rounded-full px-3 py-2 bg-white text-stone-700 focus:outline-none focus:ring-2 focus:ring-amber-500/40">
+          <option value="Greater Accra">Greater Accra • GH₵ 35</option>
+          <option value="Central">Central • GH₵ 60</option>
+          <option value="Western">Western • GH₵ 75</option>
+          <option value="Eastern">Eastern • GH₵ 55</option>
+        </select>
+        <button onclick="toggleCart(true)" class="h-9 px-3.5 rounded-full bg-stone-900 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 hover:bg-stone-700 transition shadow-sm">
+          <span>Bag</span>
+          <span id="cartCount" class="inline-flex h-5 min-w-[20px] px-1 items-center justify-center rounded-full bg-amber-500 text-stone-950 text-[11px] font-bold">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Tabs -->
+    <div class="flex md:hidden items-center gap-1.5 px-4 pb-2.5 overflow-x-auto no-scrollbar text-xs font-semibold">
+      <button onclick="switchView('home')" id="mnav-home" class="px-3.5 py-1.5 rounded-full bg-stone-900 text-white shrink-0">Home</button>
+      <button onclick="switchView('kitchen')" id="mnav-kitchen" class="px-3.5 py-1.5 rounded-full bg-stone-100 text-stone-700 shrink-0">Kitchen</button>
+      <button onclick="switchView('bath')" id="mnav-bath" class="px-3.5 py-1.5 rounded-full bg-stone-100 text-stone-700 shrink-0">Bath</button>
+      <button onclick="switchView('saved')" id="mnav-saved" class="px-3.5 py-1.5 rounded-full bg-stone-100 text-stone-700 shrink-0">Saved (<span id="savedCountMobile">0</span>)</button>
+      <select onchange="handleRegionSwitch(this.value)" id="regionSelectMobile" class="ml-auto text-[11px] font-medium border border-stone-200 rounded-full px-2.5 py-1.5 bg-white text-stone-700 shrink-0">
+        <option value="Greater Accra">Accra/Tema (₵35)</option>
+        <option value="Central">Central (₵60)</option>
+        <option value="Western">Western (₵75)</option>
+        <option value="Eastern">Eastern (₵55)</option>
+      </select>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div id="searchBarWrap" class="hidden border-t border-stone-200/70 bg-white px-4 py-2.5">
+      <div class="max-w-6xl mx-auto flex items-center gap-2">
+        <input id="searchInput" oninput="renderAll()" type="text" placeholder="Search pots, air fryer, towels, utensils..." class="flex-1 bg-stone-100 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40" />
+        <button onclick="clearSearch()" class="text-xs font-semibold text-stone-500 hover:text-stone-900 px-2">Clear</button>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
-    <section id="view-home" class="space-y-8">
-      <div id="heroBanner" class="rw-card bg-gradient-to-r from-amber-700 to-orange-600 text-white p-8 md:p-12 shadow-md">
-        <p class="uppercase tracking-wider text-xs font-semibold text-amber-100 mb-2">Serving Tema &amp; Surrounding Regions</p>
-        <h2 class="text-3xl md:text-4xl font-extrabold mb-3">Upgrade Your Kitchen &amp; Bath Today</h2>
-        <p class="text-amber-50 max-w-xl mb-6">Cookware, appliances, and bath essentials delivered across Greater Accra, Central, Western, and Eastern regions.</p>
-        <div class="flex flex-wrap gap-3">
-          <button onclick="switchView('kitchen')" class="px-5 py-2.5 rounded-xl bg-white text-amber-800 font-semibold hover:bg-amber-50">Shop Kitchen</button>
-          <button onclick="switchView('bath')" class="px-5 py-2.5 rounded-xl bg-black/25 border border-white/40 text-white font-semibold hover:bg-black/40">Shop Bath</button>
-          <button onclick="shareStoreWhatsApp()" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700">Share on WhatsApp</button>
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-10">
+
+    <!-- Home View -->
+    <section id="view-home" class="space-y-10 animate-slide-up">
+      <div id="heroBanner" class="relative overflow-hidden rw-card bg-gradient-to-br from-stone-900 via-amber-950 to-amber-800 text-white p-8 sm:p-14 shadow-lg">
+        <div class="relative z-10 max-w-xl space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur text-[11px] font-semibold uppercase tracking-widest text-amber-100">Curated for Ghanaian Homes</span>
+          <h2 class="font-serif-display text-3xl sm:text-5xl font-bold leading-tight">Thoughtful pieces for your kitchen &amp; bath.</h2>
+          <p class="text-stone-200 text-sm sm:text-base leading-relaxed">Durable cookware, everyday appliances, and soft bath essentials hand-selected by RutWill Kitchen in Tema and delivered right to your doorstep.</p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="switchView('kitchen')" class="px-6 py-3 rounded-full bg-white text-stone-900 text-sm font-bold hover:bg-amber-50 transition shadow-sm">Explore Kitchen</button>
+            <button onclick="switchView('bath')" class="px-6 py-3 rounded-full bg-white/10 border border-white/30 text-white text-sm font-semibold hover:bg-white/20 transition">Shop Bath</button>
+          </div>
         </div>
+        <div class="hidden sm:block absolute -right-12 -bottom-12 w-72 h-72 rounded-full bg-amber-500/20 blur-2xl"></div>
       </div>
 
-      <div>
-        <h3 class="text-xl font-bold mb-4">Featured Products</h3>
-        <div id="featuredGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <!-- Category Filter Pills -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-serif-display text-2xl font-bold text-stone-900">Shop the Collection</h3>
+          <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+        <div id="homeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
-    <section id="view-kitchen" class="hidden space-y-6">
-      <h2 class="text-2xl font-bold">Kitchen Shop</h2>
+    <!-- Kitchen View -->
+    <section id="view-kitchen" class="hidden space-y-6 animate-slide-up">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-stone-200 pb-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest rw-accent-text">RutWill Collection</p>
+          <h2 class="font-serif-display text-3xl font-bold text-stone-900">Kitchen Shop</h2>
+        </div>
+        <p class="text-sm text-stone-500">Utensils, cookware &amp; everyday appliances</p>
+      </div>
       <div id="kitchenGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
-    <section id="view-bath" class="hidden space-y-6">
-      <h2 class="text-2xl font-bold">Bath Essentials</h2>
+    <!-- Bath View -->
+    <section id="view-bath" class="hidden space-y-6 animate-slide-up">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-stone-200 pb-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest rw-accent-text">RutWill Collection</p>
+          <h2 class="font-serif-display text-3xl font-bold text-stone-900">Bath Essentials</h2>
+        </div>
+        <p class="text-sm text-stone-500">Towels, dispensers &amp; bathroom calm</p>
+      </div>
       <div id="bathGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
+
+    <!-- Saved / Wishlist View -->
+    <section id="view-saved" class="hidden space-y-6 animate-slide-up">
+      <div class="border-b border-stone-200 pb-4">
+        <p class="text-xs font-semibold uppercase tracking-widest rw-accent-text">Your Picks</p>
+        <h2 class="font-serif-display text-3xl font-bold text-stone-900">Saved Items</h2>
+      </div>
+      <div id="savedGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
   </main>
 
-  <footer class="bg-white border-t border-stone-200 py-6 mt-12">
-    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
-      <p>&copy; <span id="yearSpan"></span> RutWill Kitchen • Tema, Ghana</p>
-      <p>Delivery: Greater Accra, Central, Western &amp; Eastern</p>
+  <!-- Footer -->
+  <footer class="bg-white border-t border-stone-200 mt-14">
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+      <div class="text-center sm:text-left">
+        <p class="font-serif-display text-base font-bold text-stone-900">RutWill Kitchen</p>
+        <p class="mt-0.5">&copy; <span id="yearSpan"></span> Tema, Ghana &bull; Delivering across Greater Accra, Central, Western &amp; Eastern.</p>
+      </div>
+      <button onclick="shareStoreWhatsApp()" class="px-4 py-2 rounded-full bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition">Share Store on WhatsApp</button>
     </div>
   </footer>
 
-  <!-- Cart Drawer -->
+  <!-- Product Quick-View Modal (opens when tapping any item) -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeProductModal()" class="absolute inset-0 bg-stone-950/60 backdrop-blur-sm"></div>
+    <div id="productModalContent" class="relative bg-white rounded-3xl shadow-2xl w-full max-w-3xl overflow-hidden animate-pop grid grid-cols-1 md:grid-cols-2 max-h-[90vh] overflow-y-auto"></div>
+  </div>
+
+  <!-- Slide-Out Cart Drawer -->
   <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
-    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/40"></div>
-    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-xl flex flex-col">
-      <div class="p-4 border-b flex items-center justify-between">
-        <h3 class="font-bold text-lg">Your Cart</h3>
-        <button onclick="toggleCart(false)" class="text-stone-500 hover:text-stone-900 text-xl">&times;</button>
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-stone-950/50 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-stone-100 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif-display text-xl font-bold text-stone-900">Your Bag</h3>
+          <p class="text-xs text-stone-500">Ready for fast delivery</p>
+        </div>
+        <button onclick="toggleCart(false)" class="h-8 w-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-500 text-xl">&times;</button>
       </div>
-      <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
-      <div class="p-4 border-t bg-stone-50 space-y-3">
-        <div class="flex justify-between text-sm"><span>Subtotal</span><span id="cartSubtotal">GH₵ 0.00</span></div>
-        <div class="flex justify-between text-sm"><span>Delivery (<span id="deliveryRegionLabel">Greater Accra</span>)</span><span id="cartDelivery">GH₵ 35.00</span></div>
-        <div class="flex justify-between font-bold text-base border-t pt-2"><span>Total</span><span id="cartTotal">GH₵ 35.00</span></div>
-        <input id="customerEmail" type="email" placeholder="Customer email for receipt" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm" />
-        <input id="customerPhone" type="tel" placeholder="Phone (e.g. 024 XXX XXXX)" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm" />
-        <button onclick="checkoutWithPaystack()" class="w-full py-2.5 rounded-xl rw-accent-bg text-white font-semibold">Pay with Paystack</button>
+      <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+      <div class="p-5 border-t border-stone-100 bg-stone-50/80 space-y-3">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-stone-600"><span>Subtotal</span><span id="cartSubtotal">GH₵ 0.00</span></div>
+          <div class="flex justify-between text-stone-600"><span>Delivery (<span id="deliveryRegionLabel">Greater Accra</span>)</span><span id="cartDelivery">GH₵ 35.00</span></div>
+          <div class="flex justify-between font-extrabold text-base text-stone-900 pt-2 border-t border-stone-200"><span>Total</span><span id="cartTotal">GH₵ 35.00</span></div>
+        </div>
+        <input id="customerEmail" type="email" placeholder="Email for receipt" class="w-full border border-stone-200 bg-white rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40" />
+        <input id="customerPhone" type="tel" placeholder="Phone number (e.g. 024 XXX XXXX)" class="w-full border border-stone-200 bg-white rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40" />
+        <button onclick="checkoutWithPaystack()" class="w-full py-3 rounded-xl rw-accent-bg text-white font-bold text-sm transition shadow-sm">Pay Securely with Paystack</button>
       </div>
     </div>
   </div>
 
-  <!-- Full Backstage Modal -->
+  <!-- Hidden Admin Backstage Studio -->
   <div id="backstageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3">
-    <div onclick="closeBackstage()" class="absolute inset-0 bg-black/55"></div>
-    <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[92vh] overflow-y-auto p-6 space-y-5">
-      <div class="flex items-center justify-between border-b pb-3">
+    <div onclick="closeBackstage()" class="absolute inset-0 bg-stone-950/65 backdrop-blur-sm"></div>
+    <div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[92vh] overflow-y-auto p-6 space-y-5 animate-pop">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-4">
         <div>
-          <h3 class="text-xl font-bold">RutWill Kitchen — Backstage Studio</h3>
-          <p class="text-xs text-stone-500">Changes save in this browser; export JSON to back up or move between devices.</p>
+          <h3 class="font-serif-display text-2xl font-bold text-stone-900">Backstage Studio</h3>
+          <p class="text-xs text-stone-500">Private management console &bull; Export JSON to back up changes</p>
         </div>
-        <button onclick="closeBackstage()" class="text-stone-500 hover:text-stone-900 text-2xl leading-none">&times;</button>
+        <button onclick="closeBackstage()" class="h-9 w-9 rounded-full hover:bg-stone-100 text-stone-500 text-2xl">&times;</button>
       </div>
 
-      <!-- PIN Lock -->
-      <div id="adminLockView" class="space-y-3 max-w-sm mx-auto py-6">
-        <p class="text-sm text-stone-600">Enter your Admin PIN to open the studio.</p>
-        <input id="adminPinInput" type="password" placeholder="PIN (default: 1234)" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm" />
-        <button onclick="unlockBackstage()" class="w-full py-2.5 rounded-lg bg-stone-900 text-white font-semibold text-sm">Unlock Studio</button>
-        <p id="adminError" class="text-xs text-red-600 hidden">Incorrect PIN.</p>
+      <div id="adminLockView" class="space-y-4 max-w-xs mx-auto py-8 text-center">
+        <p class="text-sm text-stone-600">Enter your private PIN to unlock.</p>
+        <input id="adminPinInput" type="password" placeholder="PIN (default: 1234)" class="w-full text-center tracking-widest border border-stone-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40" />
+        <button onclick="unlockBackstage()" class="w-full py-2.5 rounded-xl bg-stone-900 text-white font-bold text-sm hover:bg-stone-800 transition">Unlock Studio</button>
+        <p id="adminError" class="text-xs text-red-600 hidden">Incorrect PIN. Try again.</p>
       </div>
 
-      <!-- Studio Content -->
       <div id="adminContentView" class="hidden space-y-6">
-        <!-- Stats -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><p class="text-xs text-stone-500">Products</p><p id="statProducts" class="text-xl font-bold">0</p></div>
-          <div class="p-3 rounded-xl bg-sky-50 border border-sky-200"><p class="text-xs text-stone-500">Total Stock</p><p id="statStock" class="text-xl font-bold">0</p></div>
-          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><p class="text-xs text-stone-500">Orders</p><p id="statOrders" class="text-xl font-bold">0</p></div>
-          <div class="p-3 rounded-xl bg-purple-50 border border-purple-200"><p class="text-xs text-stone-500">Revenue</p><p id="statRevenue" class="text-xl font-bold">GH₵ 0</p></div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200/70"><p class="text-xs text-stone-500">Products</p><p id="statProducts" class="text-2xl font-extrabold text-stone-900">0</p></div>
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200/70"><p class="text-xs text-stone-500">Total Stock</p><p id="statStock" class="text-2xl font-extrabold text-stone-900">0</p></div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200/70"><p class="text-xs text-stone-500">Orders</p><p id="statOrders" class="text-2xl font-extrabold text-stone-900">0</p></div>
+          <div class="p-4 rounded-2xl bg-stone-100 border border-stone-200"><p class="text-xs text-stone-500">Revenue</p><p id="statRevenue" class="text-2xl font-extrabold text-stone-900">GH₵ 0</p></div>
         </div>
 
-        <!-- Tabs -->
-        <div class="flex flex-wrap gap-2 text-sm font-medium border-b pb-2">
-          <button onclick="switchAdminTab('inventory')" id="atab-inventory" class="px-3 py-1.5 rounded-lg bg-stone-900 text-white">Inventory &amp; Photos</button>
-          <button onclick="switchAdminTab('style')" id="atab-style" class="px-3 py-1.5 rounded-lg bg-stone-100">Style &amp; Theme</button>
-          <button onclick="switchAdminTab('orders')" id="atab-orders" class="px-3 py-1.5 rounded-lg bg-stone-100">Orders &amp; WhatsApp</button>
-          <button onclick="switchAdminTab('settings')" id="atab-settings" class="px-3 py-1.5 rounded-lg bg-stone-100">Paystack &amp; Backup</button>
+        <div class="flex flex-wrap gap-2 text-xs font-bold border-b border-stone-100 pb-3">
+          <button onclick="switchAdminTab('inventory')" id="atab-inventory" class="px-4 py-2 rounded-full bg-stone-900 text-white">Inventory &amp; Photos</button>
+          <button onclick="switchAdminTab('style')" id="atab-style" class="px-4 py-2 rounded-full bg-stone-100 text-stone-700">Style &amp; Theme</button>
+          <button onclick="switchAdminTab('orders')" id="atab-orders" class="px-4 py-2 rounded-full bg-stone-100 text-stone-700">Orders &amp; Share</button>
+          <button onclick="switchAdminTab('settings')" id="atab-settings" class="px-4 py-2 rounded-full bg-stone-100 text-stone-700">Paystack &amp; Backup</button>
         </div>
 
-        <!-- Inventory Tab -->
+        <!-- Inventory -->
         <div id="apanel-inventory" class="space-y-4">
-          <form onsubmit="saveProduct(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-stone-50 border">
+          <form onsubmit="saveProduct(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-stone-50 border border-stone-200/80">
             <input type="hidden" id="editProductId" />
-            <input id="pName" required placeholder="Product name" class="border rounded-lg px-3 py-2 text-sm" />
-            <select id="pSection" class="border rounded-lg px-3 py-2 text-sm">
+            <input id="pName" required placeholder="Product name" class="border border-stone-200 bg-white rounded-xl px-3 py-2 text-sm" />
+            <select id="pSection" class="border border-stone-200 bg-white rounded-xl px-3 py-2 text-sm">
               <option value="kitchen">Kitchen Shop</option>
               <option value="bath">Bath</option>
             </select>
-            <input id="pCategory" required placeholder="Category (e.g. Cookware)" class="border rounded-lg px-3 py-2 text-sm" />
-            <input id="pPrice" type="number" step="0.01" required placeholder="Price (GH₵)" class="border rounded-lg px-3 py-2 text-sm" />
-            <input id="pDiscount" type="number" min="0" max="90" placeholder="Discount %" class="border rounded-lg px-3 py-2 text-sm" />
-            <input id="pStock" type="number" min="0" value="10" placeholder="Stock qty" class="border rounded-lg px-3 py-2 text-sm" />
-            <input id="pBadge" placeholder="Badge (e.g. Best Seller)" class="border rounded-lg px-3 py-2 text-sm" />
+            <input id="pCategory" required placeholder="Category (e.g. Cookware)" class="border border-stone-200 bg-white rounded-xl px-3 py-2 text-sm" />
+            <input id="pPrice" type="number" step="0.01" required placeholder="Price (GH₵)" class="border border-stone-200 bg-white rounded-xl px-3 py-2 text-sm" />
+            <input id="pDiscount" type="number" min="0" max="90" placeholder="Discount %" class="border border-stone-200 bg-white rounded-xl px-3 py-2 text-sm" />
+            <input id="pStock" type="number" min="0" value="10" placeholder="Stock qty" class="border border-stone-200 bg-white rounded-xl px-3 py-2 text-sm" />
+            <input id="pBadge" placeholder="Badge (e.g. Best Seller)" class="border border-stone-200 bg-white rounded-xl px-3 py-2 text-sm" />
             <div class="sm:col-span-2 flex flex-col sm:flex-row gap-2">
-              <input id="pImageUrl" placeholder="Image URL (optional if uploading file)" class="flex-1 border rounded-lg px-3 py-2 text-sm" />
-              <label class="px-3 py-2 rounded-lg bg-white border text-xs font-semibold cursor-pointer flex items-center justify-center hover:bg-stone-100">
-                Upload from Laptop
+              <input id="pImageUrl" placeholder="Image URL (or upload from laptop)" class="flex-1 border border-stone-200 bg-white rounded-xl px-3 py-2 text-sm" />
+              <label class="px-3.5 py-2 rounded-xl bg-white border border-stone-300 text-xs font-bold cursor-pointer flex items-center justify-center hover:bg-stone-100">
+                Upload Photo
                 <input id="pImageFile" type="file" accept="image/*" onchange="handleFileUpload(event)" class="hidden" />
               </label>
             </div>
-            <input id="pDesc" required placeholder="Short description" class="sm:col-span-3 border rounded-lg px-3 py-2 text-sm" />
+            <input id="pDesc" required placeholder="Short, natural description" class="sm:col-span-3 border border-stone-200 bg-white rounded-xl px-3 py-2 text-sm" />
             <div class="sm:col-span-3 flex gap-2">
-              <button type="submit" class="px-4 py-2 rounded-lg rw-accent-bg text-white text-sm font-semibold">Save Product</button>
-              <button type="button" onclick="resetProductForm()" class="px-3 py-2 rounded-lg border text-sm">Clear Form</button>
+              <button type="submit" class="px-5 py-2 rounded-xl rw-accent-bg text-white text-sm font-bold">Save Product</button>
+              <button type="button" onclick="resetProductForm()" class="px-4 py-2 rounded-xl border border-stone-300 bg-white text-sm font-medium">Clear</button>
             </div>
           </form>
           <div id="adminProductList" class="space-y-2"></div>
         </div>
 
-        <!-- Style Tab -->
+        <!-- Style -->
         <div id="apanel-style" class="hidden space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <label class="block text-sm">
-              Accent Color
-              <input id="styleAccent" type="color" value="#d97706" class="mt-1 h-10 w-full rounded border cursor-pointer" />
+            <label class="block text-sm font-medium">Accent Color
+              <input id="styleAccent" type="color" value="#b45309" class="mt-1.5 h-10 w-full rounded-xl border cursor-pointer" />
             </label>
-            <label class="block text-sm">
-              Card Corners
-              <select id="styleRadius" class="mt-1 w-full border rounded-lg px-3 py-2 text-sm">
-                <option value="0.5rem">Sharp (8px)</option>
-                <option value="1rem" selected>Rounded (16px)</option>
-                <option value="1.5rem">Soft (24px)</option>
+            <label class="block text-sm font-medium">Card Corners
+              <select id="styleRadius" class="mt-1.5 w-full border rounded-xl px-3 py-2 text-sm">
+                <option value="0.5rem">Crisp (8px)</option>
+                <option value="1.25rem" selected>Editorial (20px)</option>
+                <option value="1.75rem">Soft Pill (28px)</option>
               </select>
             </label>
-            <label class="block text-sm">
-              Hero Banner Style
-              <select id="styleHero" class="mt-1 w-full border rounded-lg px-3 py-2 text-sm">
-                <option value="from-amber-700 to-orange-600">Warm Amber</option>
-                <option value="from-emerald-800 to-teal-600">Emerald Kitchen</option>
-                <option value="from-stone-900 to-stone-700">Minimal Charcoal</option>
+            <label class="block text-sm font-medium">Hero Mood
+              <select id="styleHero" class="mt-1.5 w-full border rounded-xl px-3 py-2 text-sm">
+                <option value="from-stone-900 via-amber-950 to-amber-800">Warm Espresso</option>
+                <option value="from-emerald-950 via-teal-900 to-emerald-700">Deep Botanical</option>
+                <option value="from-stone-950 via-stone-900 to-stone-700">Minimal Noir</option>
               </select>
             </label>
           </div>
-          <button onclick="applyStyleSettings()" class="px-4 py-2 rounded-lg bg-stone-900 text-white text-sm font-semibold">Apply Storefront Style</button>
+          <button onclick="applyStyleSettings()" class="px-5 py-2.5 rounded-xl bg-stone-900 text-white text-sm font-bold">Apply Style</button>
         </div>
 
-        <!-- Orders Tab -->
+        <!-- Orders -->
         <div id="apanel-orders" class="hidden space-y-3">
           <div class="flex flex-wrap gap-2">
-            <button onclick="shareStoreWhatsApp()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold">Share Store Link on WhatsApp</button>
-            <button onclick="recordDemoOrder()" class="px-3 py-1.5 rounded-lg border text-xs font-semibold">Add Test Order</button>
-            <button onclick="clearOrders()" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200 text-xs font-semibold">Clear Orders</button>
+            <button onclick="shareStoreWhatsApp()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Share on WhatsApp</button>
+            <button onclick="recordDemoOrder()" class="px-3.5 py-2 rounded-xl border border-stone-300 text-xs font-bold">Add Test Order</button>
+            <button onclick="clearOrders()" class="px-3.5 py-2 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-bold">Clear Orders</button>
           </div>
-          <div id="adminOrderList" class="border rounded-xl p-3 text-xs space-y-2 max-h-64 overflow-y-auto"></div>
+          <div id="adminOrderList" class="border border-stone-200 rounded-2xl p-4 text-xs space-y-2 max-h-64 overflow-y-auto"></div>
         </div>
 
-        <!-- Settings & Backup Tab -->
+        <!-- Settings -->
         <div id="apanel-settings" class="hidden space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label class="block text-sm">
-              Paystack Public Key (`pk_test_...` or `pk_live_...`)
-              <input id="cfgPaystackKey" class="mt-1 w-full border rounded-lg px-3 py-2 text-sm" placeholder="pk_live_..." />
+            <label class="block text-sm font-medium">Paystack Public Key (never paste Secret Key)
+              <input id="cfgPaystackKey" class="mt-1.5 w-full border rounded-xl px-3 py-2 text-sm" placeholder="pk_test_... or pk_live_..." />
             </label>
-            <label class="block text-sm">
-              New Admin PIN
-              <input id="cfgAdminPin" class="mt-1 w-full border rounded-lg px-3 py-2 text-sm" placeholder="1234" />
+            <label class="block text-sm font-medium">Admin PIN
+              <input id="cfgAdminPin" class="mt-1.5 w-full border rounded-xl px-3 py-2 text-sm" placeholder="1234" />
             </label>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="saveConfigSettings()" class="px-4 py-2 rounded-lg rw-accent-bg text-white text-sm font-semibold">Save Keys &amp; PIN</button>
-            <button onclick="exportCatalogJson()" class="px-3 py-2 rounded-lg border text-sm">Export Backup (JSON)</button>
-            <label class="px-3 py-2 rounded-lg border text-sm cursor-pointer">
+            <button onclick="saveConfigSettings()" class="px-5 py-2 rounded-xl rw-accent-bg text-white text-sm font-bold">Save Keys &amp; PIN</button>
+            <button onclick="exportCatalogJson()" class="px-4 py-2 rounded-xl border border-stone-300 text-sm font-semibold">Export Backup (JSON)</button>
+            <label class="px-4 py-2 rounded-xl border border-stone-300 text-sm font-semibold cursor-pointer">
               Import Backup (JSON)
               <input type="file" accept="application/json" onchange="importCatalogJson(event)" class="hidden" />
             </label>
@@ -239,88 +332,207 @@
     </div>
   </div>
 
+  <!-- Toast Container -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-full bg-stone-900 text-white text-xs font-semibold shadow-lg"></div>
+
   <script>
     const DEFAULT_PRODUCTS = [
-      { id: 'kw-1', section: 'kitchen', name: 'Silicone Utensil Set (12-Piece)', category: 'Utensils', price: 185, discount: 10, stock: 18, badge: 'Best Seller', image: 'https://images.unsplash.com/photo-159079405622679ef3a8147e1?auto=format&fit=crop&w=600&q=80', desc: 'Non-scratch silicone ladles, spatulas, and spoons with holder.' },
-      { id: 'kw-2', section: 'kitchen', name: '6.5L Digital Touch Air Fryer', category: 'Appliances', price: 980, discount: 0, stock: 7, badge: 'Popular', image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80', desc: 'Oil-free digital cooker with preset modes for easy cleanup.' },
-      { id: 'bt-1', section: 'bath', name: 'Luxury Cotton Bath Towel Set', category: 'Towels', price: 220, discount: 5, stock: 24, badge: 'Soft', image: 'https://images.unsplash.com/photo-1583845112203-29329902332e?auto=format&fit=crop&w=600&q=80', desc: 'Absorbent 100% cotton bath towels for everyday comfort.' }
+      { id: 'kw-1', section: 'kitchen', name: 'Silicone Utensil Set (12-Piece)', category: 'Utensils', price: 185, discount: 10, stock: 18, badge: 'Best Seller', image: 'https://images.unsplash.com/photo-159079405622679ef3a8147e1?auto=format&fit=crop&w=800&q=80', desc: 'Heat-resistant food-grade silicone ladles, spatulas, and spoons paired with smooth wooden handles and a countertop holder.' },
+      { id: 'kw-2', section: 'kitchen', name: '6.5L Digital Touch Air Fryer', category: 'Appliances', price: 980, discount: 0, stock: 7, badge: 'Popular', image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80', desc: 'Family-sized oil-free cooker with one-touch presets for crispy chicken, plantain, and fries with effortless cleanup.' },
+      { id: 'kw-3', section: 'kitchen', name: 'Non-Stick Cookware Set', category: 'Cookware', price: 650, discount: 5, stock: 9, badge: 'New', image: 'https://images.unsplash.com/photo-1584990347449-a8f131f167f6?auto=format&fit=crop&w=800&q=80', desc: 'Even-heating pots and pans with stay-cool handles and tempered glass lids built for daily home cooking.' },
+      { id: 'bt-1', section: 'bath', name: 'Luxury Cotton Bath Towel Set', category: 'Towels', price: 220, discount: 5, stock: 24, badge: 'Soft', image: 'https://images.unsplash.com/photo-1583845112203-29329902332e?auto=format&fit=crop&w=800&q=80', desc: 'Plush, quick-drying 100% cotton bath towels crafted to stay soft wash after wash.' },
+      { id: 'bt-2', section: 'bath', name: 'Ceramic Soap Dispenser Set', category: 'Accessories', price: 145, discount: 0, stock: 14, badge: 'Minimal', image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80', desc: 'Coordinated ceramic dispenser, toothbrush tumbler, and vanity tray to bring instant calm to your sink.' }
     ];
     const DELIVERY_FEES = { 'Greater Accra': 35, 'Central': 60, 'Western': 75, 'Eastern': 55 };
 
     let products = JSON.parse(localStorage.getItem('rw_products') || 'null') || DEFAULT_PRODUCTS;
     let orders = JSON.parse(localStorage.getItem('rw_orders') || '[]');
     let cart = JSON.parse(localStorage.getItem('rw_cart') || '[]');
-    let config = JSON.parse(localStorage.getItem('rw_config') || '{"paystackKey":"pk_test_YOUR_PUBLIC_KEY_HERE","pin":"1234","accent":"#d97706","radius":"1rem","hero":"from-amber-700 to-orange-600"}');
+    let saved = JSON.parse(localStorage.getItem('rw_saved') || '[]');
+    let config = JSON.parse(localStorage.getItem('rw_config') || '{"paystackKey":"pk_test_YOUR_PUBLIC_KEY_HERE","pin":"1234","accent":"#b45309","radius":"1.25rem","hero":"from-stone-900 via-amber-950 to-amber-800"}');
     let currentRegion = 'Greater Accra';
+    let activeCategory = 'All';
+    let modalQty = 1;
     let uploadedImageData = '';
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
 
     function saveAll() {
       localStorage.setItem('rw_products', JSON.stringify(products));
       localStorage.setItem('rw_orders', JSON.stringify(orders));
       localStorage.setItem('rw_cart', JSON.stringify(cart));
+      localStorage.setItem('rw_saved', JSON.stringify(saved));
       localStorage.setItem('rw_config', JSON.stringify(config));
     }
 
     function effectivePrice(p) {
-      const disc = Number(p.discount || 0);
-      return Number(p.price) * (1 - disc / 100);
+      return Number(p.price) * (1 - Number(p.discount || 0) / 100);
     }
 
     function applyStyleFromConfig() {
-      document.documentElement.style.setProperty('--rw-accent', config.accent || '#d97706');
-      document.documentElement.style.setProperty('--rw-radius', config.radius || '1rem');
+      document.documentElement.style.setProperty('--rw-accent', config.accent || '#b45309');
+      document.documentElement.style.setProperty('--rw-radius', config.radius || '1.25rem');
       const hero = document.getElementById('heroBanner');
-      hero.className = `rw-card bg-gradient-to-r ${config.hero || 'from-amber-700 to-orange-600'} text-white p-8 md:p-12 shadow-md`;
+      hero.className = `relative overflow-hidden rw-card bg-gradient-to-br ${config.hero || 'from-stone-900 via-amber-950 to-amber-800'} text-white p-8 sm:p-14 shadow-lg`;
+    }
+
+    function toggleSave(e, id) {
+      e.stopPropagation();
+      if (saved.includes(id)) {
+        saved = saved.filter(x => x !== id);
+        showToast('Removed from Saved');
+      } else {
+        saved.push(id);
+        showToast('Saved for later');
+      }
+      saveAll();
+      renderAll();
     }
 
     function renderCard(p) {
-      const finalPrice = effectivePrice(p);
+      const price = effectivePrice(p);
+      const isSaved = saved.includes(p.id);
       return `
-        <div class="bg-white rw-card shadow-sm border border-stone-200 overflow-hidden flex flex-col">
-          <div class="relative h-48 bg-stone-100">
-            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" />
-            ${p.badge ? `<span class="absolute top-2 left-2 text-xs font-semibold px-2.5 py-1 rounded-full rw-accent-bg text-white">${p.badge}</span>` : ''}
-            ${p.discount ? `<span class="absolute top-2 right-2 text-xs font-bold px-2 py-1 rounded-full bg-emerald-700 text-white">-${p.discount}%</span>` : ''}
+        <article onclick="openProductModal('${p.id}')" class="group cursor-pointer bg-white rw-card border border-stone-200/80 overflow-hidden flex flex-col shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
+          <div class="relative aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute top-3 left-3 flex gap-1.5">
+              ${p.badge ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/95 text-stone-900 shadow-sm">${p.badge}</span>` : ''}
+              ${p.discount ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full rw-accent-bg text-white shadow-sm">-${p.discount}%</span>` : ''}
+            </div>
+            <button onclick="toggleSave(event, '${p.id}')" aria-label="Save item" class="absolute top-3 right-3 h-8 w-8 rounded-full bg-white/90 backdrop-blur flex items-center justify-center shadow-sm hover:scale-110 transition">
+              <svg class="w-4 h-4 ${isSaved ? 'text-rose-500 fill-rose-500' : 'text-stone-600'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z"/></svg>
+            </button>
           </div>
-          <div class="p-4 flex-1 flex flex-col">
-            <p class="text-xs text-stone-500 uppercase">${p.category} • Stock: ${p.stock ?? 0}</p>
-            <h4 class="font-bold text-stone-900 mt-1">${p.name}</h4>
-            <p class="text-sm text-stone-600 mt-1 flex-1">${p.desc}</p>
-            <div class="mt-4 flex items-center justify-between gap-2">
+          <div class="p-4 sm:p-5 flex-1 flex flex-col">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">${p.category} &bull; ${(p.stock ?? 0) > 0 ? (p.stock + ' in stock') : 'Out of stock'}</p>
+            <h4 class="font-bold text-stone-900 mt-1 group-hover:text-amber-800 transition">${p.name}</h4>
+            <p class="text-xs sm:text-sm text-stone-500 mt-1.5 line-clamp-2 flex-1">${p.desc}</p>
+            <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
               <div>
-                <span class="font-extrabold rw-accent-text text-lg">GH₵ ${finalPrice.toFixed(2)}</span>
-                ${p.discount ? `<span class="text-xs line-through text-stone-400 ml-1">GH₵ ${Number(p.price).toFixed(2)}</span>` : ''}
+                <span class="font-extrabold text-stone-900 text-base sm:text-lg">GH₵ ${price.toFixed(2)}</span>
+                ${p.discount ? `<span class="text-xs line-through text-stone-400 ml-1">GH₵ ${Number(p.price).toFixed(0)}</span>` : ''}
               </div>
-              <div class="flex gap-1.5">
-                <button onclick="shareProductWhatsApp('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold">WA</button>
-                <button onclick="addToCart('${p.id}')" class="px-3 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-semibold hover:bg-stone-700">Add</button>
-              </div>
+              <button onclick="event.stopPropagation(); addToCart('${p.id}', 1)" class="px-3.5 py-1.5 rounded-full bg-stone-900 text-white text-xs font-bold hover:bg-amber-700 transition">Add</button>
             </div>
           </div>
-        </div>
+        </article>
       `;
     }
 
-    function renderCatalog() {
-      document.getElementById('featuredGrid').innerHTML = products.slice(0, 3).map(renderCard).join('');
-      document.getElementById('kitchenGrid').innerHTML = products.filter(p => p.section === 'kitchen').map(renderCard).join('');
-      document.getElementById('bathGrid').innerHTML = products.filter(p => p.section === 'bath').map(renderCard).join('');
+    function renderCategoryPills() {
+      const cats = ['All', ...new Set(products.map(p => p.category))];
+      document.getElementById('categoryPills').innerHTML = cats.map(c => `
+        <button onclick="activeCategory='${c}'; renderAll()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition ${activeCategory === c ? 'bg-stone-900 text-white' : 'bg-white border border-stone-200 text-stone-600 hover:border-stone-400'}">${c}</button>
+      `).join('');
+    }
+
+    function renderAll() {
+      const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      const matches = (p) => !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+      const homeList = products.filter(p => matches(p) && (activeCategory === 'All' || p.category === activeCategory));
+      document.getElementById('homeGrid').innerHTML = homeList.length ? homeList.map(renderCard).join('') : '<p class="text-sm text-stone-500 col-span-full text-center py-12">No items match your search.</p>';
+      document.getElementById('kitchenGrid').innerHTML = products.filter(p => p.section === 'kitchen' && matches(p)).map(renderCard).join('');
+      document.getElementById('bathGrid').innerHTML = products.filter(p => p.section === 'bath' && matches(p)).map(renderCard).join('');
+      const savedList = products.filter(p => saved.includes(p.id));
+      document.getElementById('savedGrid').innerHTML = savedList.length ? savedList.map(renderCard).join('') : '<p class="text-sm text-stone-500 col-span-full text-center py-12">Tap the heart icon on any item to save it here.</p>';
+      document.getElementById('savedCountDesktop').textContent = saved.length;
+      document.getElementById('savedCountMobile').textContent = saved.length;
+      renderCategoryPills();
+    }
+
+    function openProductModal(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      modalQty = 1;
+      const price = effectivePrice(p);
+      document.getElementById('productModalContent').innerHTML = `
+        <div class="relative bg-stone-100 aspect-square md:aspect-auto">
+          <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" />
+          <button onclick="closeProductModal()" class="absolute top-3 left-3 md:hidden h-9 w-9 rounded-full bg-white/90 text-stone-900 font-bold shadow">&times;</button>
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-widest rw-accent-text">${p.section} &bull; ${p.category}</span>
+              <button onclick="closeProductModal()" class="hidden md:flex h-8 w-8 rounded-full hover:bg-stone-100 items-center justify-center text-stone-500 text-xl">&times;</button>
+            </div>
+            <h3 class="font-serif-display text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">${p.name}</h3>
+            <div class="flex items-baseline gap-2">
+              <span class="text-2xl font-extrabold text-stone-900">GH₵ ${price.toFixed(2)}</span>
+              ${p.discount ? `<span class="text-sm line-through text-stone-400">GH₵ ${Number(p.price).toFixed(2)}</span>` : ''}
+            </div>
+            <p class="text-sm text-stone-600 leading-relaxed">${p.desc}</p>
+            <p class="text-xs font-semibold text-emerald-700">${(p.stock ?? 0) > 0 ? p.stock + ' available for dispatch from Tema' : 'Currently out of stock'}</p>
+          </div>
+          <div class="space-y-3 pt-4 border-t border-stone-100">
+            <div class="flex items-center gap-3">
+              <div class="inline-flex items-center border border-stone-200 rounded-full">
+                <button onclick="changeModalQty(-1)" class="px-3.5 py-2 text-stone-700 font-bold">&minus;</button>
+                <span id="modalQtyVal" class="px-2 text-sm font-bold">1</span>
+                <button onclick="changeModalQty(1)" class="px-3.5 py-2 text-stone-700 font-bold">+</button>
+              </div>
+              <button onclick="addToCart('${p.id}', modalQty); closeProductModal();" class="flex-1 py-2.5 rounded-full rw-accent-bg text-white font-bold text-sm transition shadow-sm">Add to Bag</button>
+            </div>
+            <button onclick="shareProductWhatsApp('${p.id}')" class="w-full py-2.5 rounded-full border border-emerald-600 text-emerald-700 font-bold text-xs hover:bg-emerald-50 transition">Ask / Share on WhatsApp</button>
+          </div>
+        </div>
+      `;
+      const m = document.getElementById('productModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function changeModalQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById('modalQtyVal').textContent = modalQty;
+    }
+
+    function closeProductModal() {
+      const m = document.getElementById('productModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
     }
 
     function switchView(view) {
-      ['home', 'kitchen', 'bath'].forEach(v => {
+      ['home', 'kitchen', 'bath', 'saved'].forEach(v => {
         document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
-        const btn = document.getElementById('nav-' + v);
-        btn.className = v === view ? 'px-3 py-1.5 rounded-lg rw-accent-bg text-white' : 'px-3 py-1.5 rounded-lg hover:bg-amber-100 text-stone-700';
+        const dBtn = document.getElementById('nav-' + v);
+        if (dBtn) dBtn.className = v === view ? 'px-4 py-1.5 rounded-full bg-white text-stone-900 shadow-sm transition' : 'px-4 py-1.5 rounded-full text-stone-600 hover:text-stone-900 transition';
+        const mBtn = document.getElementById('mnav-' + v);
+        if (mBtn) mBtn.className = v === view ? 'px-3.5 py-1.5 rounded-full bg-stone-900 text-white shrink-0' : 'px-3.5 py-1.5 rounded-full bg-stone-100 text-stone-700 shrink-0';
       });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function handleRegionSwitch(r) { currentRegion = r; updateCartUI(); }
+    function toggleSearchBar() {
+      const wrap = document.getElementById('searchBarWrap');
+      wrap.classList.toggle('hidden');
+      if (!wrap.classList.contains('hidden')) document.getElementById('searchInput').focus();
+    }
 
-    function addToCart(id) {
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      renderAll();
+    }
+
+    function handleRegionSwitch(r) {
+      currentRegion = r;
+      document.getElementById('regionSelect').value = r;
+      document.getElementById('regionSelectMobile').value = r;
+      updateCartUI();
+    }
+
+    function addToCart(id, qty = 1) {
       const item = cart.find(x => x.id === id);
-      if (item) item.qty += 1; else cart.push({ id, qty: 1 });
-      saveAll(); updateCartUI(); toggleCart(true);
+      if (item) item.qty += qty; else cart.push({ id, qty });
+      saveAll(); updateCartUI();
+      showToast('Added to your bag');
     }
 
     function removeFromCart(id) {
@@ -331,10 +543,19 @@
     function updateCartUI() {
       document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
       const el = document.getElementById('cartItems');
-      el.innerHTML = cart.length === 0 ? '<p class="text-sm text-stone-500 text-center py-8">Cart is empty.</p>' : cart.map(i => {
+      el.innerHTML = cart.length === 0 ? '<p class="text-sm text-stone-500 text-center py-12">Your bag is empty.</p>' : cart.map(i => {
         const p = products.find(x => x.id === i.id);
         if (!p) return '';
-        return `<div class="flex justify-between border-b pb-2 text-sm"><div><p class="font-semibold">${p.name}</p><p class="text-xs text-stone-500">Qty ${i.qty} × GH₵ ${effectivePrice(p).toFixed(2)}</p></div><button onclick="removeFromCart('${p.id}')" class="text-xs text-red-600">Remove</button></div>`;
+        return `
+          <div class="flex items-center gap-3 border-b border-stone-100 pb-3">
+            <img src="${p.image}" alt="${p.name}" class="h-14 w-14 rounded-xl object-cover bg-stone-100" />
+            <div class="flex-1 min-w-0">
+              <p class="font-bold text-sm text-stone-900 truncate">${p.name}</p>
+              <p class="text-xs text-stone-500">Qty ${i.qty} &times; GH₵ ${effectivePrice(p).toFixed(2)}</p>
+            </div>
+            <button onclick="removeFromCart('${p.id}')" class="text-xs font-semibold text-red-600 hover:underline">Remove</button>
+          </div>
+        `;
       }).join('');
       const subtotal = cart.reduce((s, i) => { const p = products.find(x => x.id === i.id); return s + (p ? effectivePrice(p) * i.qty : 0); }, 0);
       const delivery = DELIVERY_FEES[currentRegion] || 35;
@@ -347,39 +568,36 @@
     function toggleCart(open) { document.getElementById('cartDrawer').classList.toggle('hidden', !open); }
 
     function shareStoreWhatsApp() {
-      const text = encodeURIComponent(`Check out RutWill Kitchen (Tema, Ghana): ${location.href}`);
-      window.open(`https://wa.me/?text=${text}`, '_blank');
+      window.open(`https://wa.me/?text=${encodeURIComponent('Check out RutWill Kitchen (Tema, Ghana): ' + location.href)}`, '_blank');
     }
 
     function shareProductWhatsApp(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
-      const text = encodeURIComponent(`${p.name} — GH₵ ${effectivePrice(p).toFixed(2)} at RutWill Kitchen: ${location.href}`);
-      window.open(`https://wa.me/?text=${text}`, '_blank');
+      window.open(`https://wa.me/?text=${encodeURIComponent(p.name + ' — GH₵ ' + effectivePrice(p).toFixed(2) + ' at RutWill Kitchen: ' + location.href)}`, '_blank');
     }
 
     function checkoutWithPaystack() {
-      if (!cart.length) return alert('Your cart is empty.');
+      if (!cart.length) return showToast('Your bag is empty');
       const email = document.getElementById('customerEmail').value.trim();
       const phone = document.getElementById('customerPhone').value.trim();
-      if (!email) return alert('Enter an email address.');
+      if (!email) return showToast('Enter your email for the receipt');
       const subtotal = cart.reduce((s, i) => { const p = products.find(x => x.id === i.id); return s + (p ? effectivePrice(p) * i.qty : 0); }, 0);
       const total = subtotal + (DELIVERY_FEES[currentRegion] || 35);
 
-      const finishOrder = (ref) => {
-        orders.unshift({ date: new Date().toLocaleString(), email, phone, region: currentRegion, total, ref: ref || 'DEMO' });
+      const finish = (ref) => {
+        orders.unshift({ date: new Date().toLocaleString(), email, phone, region: currentRegion, total, ref });
         cart.forEach(i => { const p = products.find(x => x.id === i.id); if (p && typeof p.stock === 'number') p.stock = Math.max(0, p.stock - i.qty); });
-        cart = [];
-        saveAll(); renderCatalog(); updateCartUI(); toggleCart(false);
-        alert('Order recorded! Ref: ' + (ref || 'DEMO'));
+        cart = []; saveAll(); renderAll(); updateCartUI(); toggleCart(false);
+        showToast('Order complete! Ref: ' + ref);
       };
 
       if (!config.paystackKey || config.paystackKey.includes('YOUR_PUBLIC_KEY')) {
-        return finishOrder('DEMO-' + Date.now().toString().slice(-5));
+        return finish('DEMO-' + Date.now().toString().slice(-5));
       }
       const handler = PaystackPop.setup({
         key: config.paystackKey, email, amount: Math.round(total * 100), currency: 'GHS',
-        callback: (res) => finishOrder(res.reference)
+        callback: (res) => finish(res.reference)
       });
       handler.openIframe();
     }
@@ -399,9 +617,9 @@
         document.getElementById('adminContentView').classList.remove('hidden');
         document.getElementById('cfgPaystackKey').value = config.paystackKey || '';
         document.getElementById('cfgAdminPin').value = config.pin || '1234';
-        document.getElementById('styleAccent').value = config.accent || '#d97706';
-        document.getElementById('styleRadius').value = config.radius || '1rem';
-        document.getElementById('styleHero').value = config.hero || 'from-amber-700 to-orange-600';
+        document.getElementById('styleAccent').value = config.accent || '#b45309';
+        document.getElementById('styleRadius').value = config.radius || '1.25rem';
+        document.getElementById('styleHero').value = config.hero || 'from-stone-900 via-amber-950 to-amber-800';
         refreshStudio();
       } else {
         document.getElementById('adminError').classList.remove('hidden');
@@ -410,14 +628,13 @@
     function switchAdminTab(tab) {
       ['inventory', 'style', 'orders', 'settings'].forEach(t => {
         document.getElementById('apanel-' + t).classList.toggle('hidden', t !== tab);
-        document.getElementById('atab-' + t).className = t === tab ? 'px-3 py-1.5 rounded-lg bg-stone-900 text-white' : 'px-3 py-1.5 rounded-lg bg-stone-100';
+        document.getElementById('atab-' + t).className = t === tab ? 'px-4 py-2 rounded-full bg-stone-900 text-white' : 'px-4 py-2 rounded-full bg-stone-100 text-stone-700';
       });
     }
     function handleFileUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
+      const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => { uploadedImageData = reader.result; document.getElementById('pImageUrl').value = '[Uploaded from laptop]'; };
+      reader.onload = () => { uploadedImageData = reader.result; document.getElementById('pImageUrl').value = '[Photo ready]'; showToast('Photo loaded'); };
       reader.readAsDataURL(file);
     }
     function saveProduct(e) {
@@ -425,25 +642,22 @@
       const id = document.getElementById('editProductId').value || ('p-' + Date.now());
       const existing = products.find(x => x.id === id);
       const urlVal = document.getElementById('pImageUrl').value.trim();
-      const img = uploadedImageData || (urlVal && !urlVal.startsWith('[Uploaded') ? urlVal : existing?.image) || DEFAULT_PRODUCTS[0].image;
+      const img = uploadedImageData || (urlVal && !urlVal.startsWith('[Photo') ? urlVal : existing?.image) || DEFAULT_PRODUCTS[0].image;
       const item = {
-        id,
-        section: document.getElementById('pSection').value,
+        id, section: document.getElementById('pSection').value,
         name: document.getElementById('pName').value.trim(),
         category: document.getElementById('pCategory').value.trim(),
         price: Number(document.getElementById('pPrice').value),
         discount: Number(document.getElementById('pDiscount').value || 0),
         stock: Number(document.getElementById('pStock').value || 0),
         badge: document.getElementById('pBadge').value.trim(),
-        image: img,
-        desc: document.getElementById('pDesc').value.trim()
+        image: img, desc: document.getElementById('pDesc').value.trim()
       };
       if (existing) products = products.map(x => x.id === id ? item : x); else products.unshift(item);
-      saveAll(); resetProductForm(); renderCatalog(); refreshStudio();
+      saveAll(); resetProductForm(); renderAll(); refreshStudio(); showToast('Product saved');
     }
     function editProduct(id) {
-      const p = products.find(x => x.id === id);
-      if (!p) return;
+      const p = products.find(x => x.id === id); if (!p) return;
       uploadedImageData = '';
       document.getElementById('editProductId').value = p.id;
       document.getElementById('pName').value = p.name;
@@ -453,12 +667,12 @@
       document.getElementById('pDiscount').value = p.discount || 0;
       document.getElementById('pStock').value = p.stock ?? 0;
       document.getElementById('pBadge').value = p.badge || '';
-      document.getElementById('pImageUrl').value = p.image.startsWith('data:') ? '[Uploaded from laptop]' : p.image;
+      document.getElementById('pImageUrl').value = p.image.startsWith('data:') ? '[Photo ready]' : p.image;
       document.getElementById('pDesc').value = p.desc;
     }
     function deleteProduct(id) {
       products = products.filter(x => x.id !== id);
-      saveAll(); renderCatalog(); refreshStudio();
+      saveAll(); renderAll(); refreshStudio(); showToast('Product deleted');
     }
     function resetProductForm() {
       uploadedImageData = '';
@@ -469,17 +683,17 @@
       config.accent = document.getElementById('styleAccent').value;
       config.radius = document.getElementById('styleRadius').value;
       config.hero = document.getElementById('styleHero').value;
-      saveAll(); applyStyleFromConfig(); renderCatalog();
+      saveAll(); applyStyleFromConfig(); renderAll(); showToast('Theme updated');
     }
     function recordDemoOrder() {
       orders.unshift({ date: new Date().toLocaleString(), email: 'test@rutwill.gh', phone: '0240000000', region: 'Greater Accra', total: 220, ref: 'TEST-101' });
-      saveAll(); refreshStudio();
+      saveAll(); refreshStudio(); showToast('Test order added');
     }
-    function clearOrders() { orders = []; saveAll(); refreshStudio(); }
+    function clearOrders() { orders = []; saveAll(); refreshStudio(); showToast('Orders cleared'); }
     function saveConfigSettings() {
       config.paystackKey = document.getElementById('cfgPaystackKey').value.trim() || config.paystackKey;
       config.pin = document.getElementById('cfgAdminPin').value.trim() || config.pin;
-      saveAll(); alert('Saved!');
+      saveAll(); showToast('Settings saved');
     }
     function exportCatalogJson() {
       const blob = new Blob([JSON.stringify({ products, orders, config }, null, 2)], { type: 'application/json' });
@@ -493,7 +707,7 @@
         if (d.products) products = d.products;
         if (d.orders) orders = d.orders;
         if (d.config) config = { ...config, ...d.config };
-        saveAll(); applyStyleFromConfig(); renderCatalog(); refreshStudio();
+        saveAll(); applyStyleFromConfig(); renderAll(); refreshStudio(); showToast('Backup imported');
       };
       r.readAsText(file);
     }
@@ -503,25 +717,29 @@
       document.getElementById('statOrders').textContent = orders.length;
       document.getElementById('statRevenue').textContent = 'GH₵ ' + orders.reduce((s, o) => s + Number(o.total || 0), 0).toFixed(0);
       document.getElementById('adminProductList').innerHTML = products.map(p => `
-        <div class="flex items-center justify-between border rounded-lg p-2.5 text-sm">
-          <div><strong>${p.name}</strong> <span class="text-xs text-stone-500">(${p.section} • GH₵ ${effectivePrice(p).toFixed(2)} • Stock ${p.stock ?? 0})</span></div>
-          <div class="flex gap-2">
-            <button onclick="editProduct('${p.id}')" class="px-2 py-1 rounded border text-xs">Edit</button>
-            <button onclick="deleteProduct('${p.id}')" class="px-2 py-1 rounded bg-red-50 text-red-700 text-xs">Delete</button>
+        <div class="flex items-center justify-between border border-stone-200 rounded-xl p-3 text-sm bg-white">
+          <div class="truncate pr-2"><strong>${p.name}</strong> <span class="text-xs text-stone-500">(${p.section} &bull; GH₵ ${effectivePrice(p).toFixed(2)} &bull; Stock ${p.stock ?? 0})</span></div>
+          <div class="flex gap-1.5 shrink-0">
+            <button onclick="editProduct('${p.id}')" class="px-2.5 py-1 rounded-lg border text-xs font-semibold">Edit</button>
+            <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-semibold">Delete</button>
           </div>
         </div>
       `).join('');
-      document.getElementById('adminOrderList').innerHTML = orders.length ? orders.map(o => `<div class="border-b pb-1"><strong>${o.region}</strong> — GH₵ ${Number(o.total).toFixed(2)} (${o.ref}) • ${o.email} • ${o.date}</div>`).join('') : '<p class="text-stone-500">No orders yet.</p>';
+      document.getElementById('adminOrderList').innerHTML = orders.length ? orders.map(o => `<div class="border-b border-stone-100 pb-2"><strong>${o.region}</strong> — GH₵ ${Number(o.total).toFixed(2)} (${o.ref}) &bull; ${o.email} &bull; ${o.date}</div>`).join('') : '<p class="text-stone-500">No orders yet.</p>';
     }
 
-    document.addEventListener('keydown', e => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') openBackstage(); });
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') openBackstage();
+      if (e.key === 'Escape') { closeProductModal(); toggleCart(false); closeBackstage(); }
+    });
     let clicks = 0, timer = null;
     document.getElementById('brandLogo').addEventListener('click', () => {
       clicks++; clearTimeout(timer); timer = setTimeout(() => clicks = 0, 700);
       if (clicks >= 3) { clicks = 0; openBackstage(); }
     });
+
     document.getElementById('yearSpan').textContent = new Date().getFullYear();
-    applyStyleFromConfig(); renderCatalog(); updateCartUI();
+    applyStyleFromConfig(); renderAll(); updateCartUI();
   </script>
 </body>
 </html>
